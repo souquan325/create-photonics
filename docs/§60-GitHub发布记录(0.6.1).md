@@ -9,8 +9,8 @@
 | 仓库 | **souquan325/create-photonics**（public） |
 | 地址 | https://github.com/souquan325/create-photonics |
 | 默认分支 | `main` |
-| 提交 | 单个根提交 `e9979cdbceaa46067a00defbf53dac7d0794c3a6`，消息 `Create: Photonics 0.6.1` |
-| 文件数 | **1033** 个 blob（远端树 `901e1027710e51f86df1ce4fc6afc6f42de0dd52`） |
+| 提交 | 根提交 `e9979cdbceaa46067a00defbf53dac7d0794c3a6`（`Create: Photonics 0.6.1`，1033 文件）；随后追加本记录 |
+| 文件数 | **1034** 个 blob（初始树 `901e1027710e51f86df1ce4fc6afc6f42de0dd52`，追加 `docs/§60-…` 后 1034） |
 | 话题（topics） | create、minecraft、minecraft-mod、neoforge、solar-power |
 | 许可 | MIT（`LICENSE`，Copyright (c) 2026 sou_quan） |
 | 本地暂存目录 | `…/机械动力-光伏学/.github-publish/create-photonics`（本地提交 `88fc57c`；内容与远端一致，哈希不同因作者/时间不同） |
