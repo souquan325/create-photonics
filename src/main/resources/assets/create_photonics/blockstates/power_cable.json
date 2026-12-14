@@ -1,0 +1,168 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "create_photonics:block/power_cable_core"
+      }
+    },
+    {
+      "when": {
+        "north": "cable"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm"
+      }
+    },
+    {
+      "when": {
+        "east": "cable"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "cable"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "cable"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "cable"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "cable"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "north": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm"
+      }
+    },
+    {
+      "when": {
+        "east": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "north": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_collar"
+      }
+    },
+    {
+      "when": {
+        "east": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_collar",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_collar",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_collar",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_collar",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "device"
+      },
+      "apply": {
+        "model": "create_photonics:block/power_cable_collar",
+        "x": 90
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "selector": "create_photonics:photovoltaic_sail",
+  "properties": {
+    "sable:mass": 0.3,
+    "sable:volume": 0.15625,
+    "sable:inertia": [
+      0.120387,
+      0.226725,
+      0.120387
+    ]
+  },
+  "overrides": {
+    "facing=north": {
+      "sable:inertia": [
+        0.120387,
+        0.120387,
+        0.226725
+      ]
+    },
+    "facing=south": {
+      "sable:inertia": [
+        0.120387,
+        0.120387,
+        0.226725
+      ]
+    },
+    "facing=east": {
+      "sable:inertia": [
+        0.226725,
+        0.120387,
+        0.120387
+      ]
+    },
+    "facing=west": {
+      "sable:inertia": [
+        0.226725,
+        0.120387,
+        0.120387
+      ]
+    }
+  }
+}

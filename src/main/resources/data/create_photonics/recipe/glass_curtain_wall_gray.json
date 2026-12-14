@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["GGG", "GPG", "GGG"],
+  "key": {
+    "G": { "item": "minecraft:gray_stained_glass" },
+    "P": { "item": "create_photonics:photovoltaic_cell" }
+  },
+  "result": { "id": "create_photonics:glass_curtain_wall_gray", "count": 8 }
+}

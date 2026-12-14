@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "createaddition:copper_wire",
+      "required": false
+    },
+    {
+      "id": "create_photonics:copper_wire",
+      "required": false
+    }
+  ]
+}

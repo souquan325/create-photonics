@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    "CO ",
+    " P "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:daylight_detector"
+    },
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "O": {
+      "item": "minecraft:observer"
+    },
+    "P": {
+      "item": "minecraft:compass"
+    }
+  },
+  "result": {
+    "id": "create_photonics:biome_probe",
+    "count": 1
+  }
+}

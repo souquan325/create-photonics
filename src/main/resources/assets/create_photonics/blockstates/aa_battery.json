@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "axis=z,tail=false": {
+      "model": "create_photonics:block/aa_battery"
+    },
+    "axis=z,tail=true": {
+      "model": "create_photonics:block/aa_battery_tail"
+    },
+    "axis=x,tail=false": {
+      "model": "create_photonics:block/aa_battery",
+      "y": 270
+    },
+    "axis=x,tail=true": {
+      "model": "create_photonics:block/aa_battery_tail",
+      "y": 270
+    },
+    "axis=y,tail=false": {
+      "model": "create_photonics:block/aa_battery",
+      "x": 90
+    },
+    "axis=y,tail=true": {
+      "model": "create_photonics:block/aa_battery_tail",
+      "x": 90
+    }
+  }
+}

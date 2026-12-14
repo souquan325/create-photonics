@@ -1,0 +1,86 @@
+{
+  "selector": "create_photonics:blade_battery_frame",
+  "properties": {
+    "sable:mass": 0.5,
+    "sable:volume": 0.247365,
+    "sable:inertia": [
+      0.209997,
+      0.224,
+      0.205673
+    ]
+  },
+  "overrides": {
+    "modules=1": {
+      "sable:mass": 1.0,
+      "sable:volume": 0.404316,
+      "sable:inertia": [
+        0.182861,
+        0.209078,
+        0.195439
+      ]
+    },
+    "modules=2": {
+      "sable:mass": 1.5,
+      "sable:volume": 0.561268,
+      "sable:inertia": [
+        0.170843,
+        0.175932,
+        0.1643
+      ]
+    },
+    "modules=3": {
+      "sable:mass": 2.0,
+      "sable:volume": 0.718219,
+      "sable:inertia": [
+        0.164061,
+        0.153676,
+        0.143159
+      ]
+    },
+    "modules=4": {
+      "sable:mass": 2.5,
+      "sable:volume": 0.87517,
+      "sable:inertia": [
+        0.159706,
+        0.142137,
+        0.132328
+      ]
+    },
+    "modules=5": {
+      "sable:mass": 3.0,
+      "sable:volume": 1.032122,
+      "sable:inertia": [
+        0.156673,
+        0.139036,
+        0.129717
+      ]
+    },
+    "modules=6": {
+      "sable:mass": 3.5,
+      "sable:volume": 1.189073,
+      "sable:inertia": [
+        0.154439,
+        0.142645,
+        0.133686
+      ]
+    },
+    "modules=7": {
+      "sable:mass": 4.0,
+      "sable:volume": 1.346025,
+      "sable:inertia": [
+        0.152725,
+        0.151804,
+        0.143119
+      ]
+    },
+    "modules=8": {
+      "sable:mass": 4.5,
+      "sable:volume": 1.502976,
+      "sable:inertia": [
+        0.151368,
+        0.165028,
+        0.156561
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "create_photonics:block/refined_silicon_block"
+  }
+ }
+}

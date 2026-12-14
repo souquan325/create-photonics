@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SWS",
+    "W W",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "create_photonics:refined_silicon_wafer"
+    },
+    "W": {
+      "tag": "create_photonics:gold_wires"
+    }
+  },
+  "result": {
+    "id": "create_photonics:refined_photovoltaic_cell",
+    "count": 1
+  }
+}

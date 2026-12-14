@@ -1,0 +1,23 @@
+# Gradle build output
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local run directories / logs
+run/
+backups/
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Generated compile-time stubs (see build.gradle: compileSableStub)
+libs/sable-api/classes/
+
+# OS files
+.DS_Store
+Thumbs.db

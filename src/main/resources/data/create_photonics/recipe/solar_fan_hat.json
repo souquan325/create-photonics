@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "create_photonics:basic_photovoltaic_panel"
+    },
+    {
+      "item": "create_photonics:fan_hat"
+    }
+  ],
+  "result": {
+    "id": "create_photonics:solar_fan_hat",
+    "count": 1
+  }
+}

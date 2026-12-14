@@ -1,0 +1,1286 @@
+﻿{
+    "loader":  "neoforge:composite",
+    "parent":  "minecraft:block/block",
+    "textures":  {
+                     "particle":  "create_photonics:block/blade_battery_light"
+                 },
+    "children":  {
+                     "frame":  {
+                                   "render_type":  "minecraft:cutout_mipped",
+                                   "textures":  {
+                                                    "particle":  "create_photonics:block/blade_battery_compartment",
+                                                    "blade_battery_compartment":  "create_photonics:block/blade_battery_compartment",
+                                                    "blade_battery_glass":  "create_photonics:block/blade_battery_glass",
+                                                    "blade_battery_partition":  "create_photonics:block/blade_battery_partition",
+                                                    "andesite_frame":  "create_photonics:block/andesite_frame"
+                                                },
+                                   "elements":  [
+                                                    {
+                                                        "from":  [
+                                                                     15.5,
+                                                                     0.0,
+                                                                     1.0
+                                                                 ],
+                                                        "to":  [
+                                                                   16.0,
+                                                                   16.0,
+                                                                   16.0
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "texture":  "#andesite_frame",
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0,
+                                                                                               0.5,
+                                                                                               16
+                                                                                           ]
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              0,
+                                                                                              4,
+                                                                                              3.75,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               8.25,
+                                                                                               8,
+                                                                                               8.5,
+                                                                                               12
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_compartment"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "texture":  "#andesite_frame",
+                                                                                   "uv":  [
+                                                                                              0,
+                                                                                              0,
+                                                                                              15,
+                                                                                              16
+                                                                                          ]
+                                                                               },
+                                                                      "up":  {
+                                                                                 "texture":  "#andesite_frame",
+                                                                                 "uv":  [
+                                                                                            0,
+                                                                                            0,
+                                                                                            0.5,
+                                                                                            15
+                                                                                        ]
+                                                                             },
+                                                                      "down":  {
+                                                                                   "texture":  "#andesite_frame",
+                                                                                   "uv":  [
+                                                                                              0,
+                                                                                              0,
+                                                                                              0.5,
+                                                                                              15
+                                                                                          ]
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     0.0156,
+                                                                     14.4393,
+                                                                     0.3536
+                                                                 ],
+                                                        "to":  [
+                                                                   0.4844,
+                                                                   15.8536,
+                                                                   1.3536
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               11.75,
+                                                                                               3.75,
+                                                                                               12,
+                                                                                               4
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_compartment"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              11.75,
+                                                                                              4,
+                                                                                              12,
+                                                                                              4.25
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "texture":  "#andesite_frame",
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0,
+                                                                                               0.4688,
+                                                                                               1.4143000000000008
+                                                                                           ]
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              11.75,
+                                                                                              4.5,
+                                                                                              12,
+                                                                                              4.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            12,
+                                                                                            5,
+                                                                                            11.75,
+                                                                                            4.75
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_compartment"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              12,
+                                                                                              5,
+                                                                                              11.75,
+                                                                                              5.25
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               }
+                                                                  },
+                                                        "rotation":  {
+                                                                         "origin":  [
+                                                                                        0.25,
+                                                                                        15.1465,
+                                                                                        0.8536
+                                                                                    ],
+                                                                         "axis":  "x",
+                                                                         "angle":  45.0,
+                                                                         "rescale":  false
+                                                                     }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     0.0,
+                                                                     0.0,
+                                                                     0.0
+                                                                 ],
+                                                        "to":  [
+                                                                   0.5,
+                                                                   15.0,
+                                                                   1.0
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               10.5,
+                                                                                               8,
+                                                                                               10.75,
+                                                                                               11.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_compartment"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "texture":  "#andesite_frame",
+                                                                                   "uv":  [
+                                                                                              0,
+                                                                                              0,
+                                                                                              1,
+                                                                                              15
+                                                                                          ]
+                                                                               },
+                                                                      "north":  {
+                                                                                    "texture":  "#andesite_frame",
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0,
+                                                                                               0.5,
+                                                                                               15
+                                                                                           ]
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              11.25,
+                                                                                              0,
+                                                                                              11.5,
+                                                                                              3.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            12,
+                                                                                            5.5,
+                                                                                            11.75,
+                                                                                            5.25
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_compartment"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              12,
+                                                                                              5.5,
+                                                                                              11.75,
+                                                                                              5.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     0.0,
+                                                                     0.0,
+                                                                     1.0
+                                                                 ],
+                                                        "to":  [
+                                                                   0.5,
+                                                                   16.0,
+                                                                   16.0
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "texture":  "#andesite_frame",
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0,
+                                                                                               0.5,
+                                                                                               16
+                                                                                           ]
+                                                                                },
+                                                                      "west":  {
+                                                                                   "texture":  "#andesite_frame",
+                                                                                   "uv":  [
+                                                                                              0,
+                                                                                              0,
+                                                                                              15,
+                                                                                              16
+                                                                                          ]
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               8.75,
+                                                                                               8,
+                                                                                               9,
+                                                                                               12
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_compartment"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              7.5,
+                                                                                              4,
+                                                                                              11.25,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "texture":  "#andesite_frame",
+                                                                                 "uv":  [
+                                                                                            0,
+                                                                                            0,
+                                                                                            0.5,
+                                                                                            15
+                                                                                        ]
+                                                                             },
+                                                                      "down":  {
+                                                                                   "texture":  "#andesite_frame",
+                                                                                   "uv":  [
+                                                                                              0,
+                                                                                              0,
+                                                                                              0.5,
+                                                                                              15
+                                                                                          ]
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     15.5,
+                                                                     0.0,
+                                                                     0.0
+                                                                 ],
+                                                        "to":  [
+                                                                   16.0,
+                                                                   15.0,
+                                                                   1.0
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               11.25,
+                                                                                               11.25,
+                                                                                               11.5,
+                                                                                               15
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_compartment"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              11.5,
+                                                                                              0,
+                                                                                              11.75,
+                                                                                              3.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "texture":  "#andesite_frame",
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0,
+                                                                                               0.5,
+                                                                                               15
+                                                                                           ]
+                                                                                },
+                                                                      "east":  {
+                                                                                   "texture":  "#andesite_frame",
+                                                                                   "uv":  [
+                                                                                              0,
+                                                                                              0,
+                                                                                              1,
+                                                                                              15
+                                                                                          ]
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            12,
+                                                                                            6,
+                                                                                            11.75,
+                                                                                            5.75
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_compartment"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              12,
+                                                                                              6,
+                                                                                              11.75,
+                                                                                              6.25
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     15.5156,
+                                                                     14.4393,
+                                                                     0.3536
+                                                                 ],
+                                                        "to":  [
+                                                                   15.9844,
+                                                                   15.8536,
+                                                                   1.3536
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               11.75,
+                                                                                               6.25,
+                                                                                               12,
+                                                                                               6.5
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_compartment"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              11.75,
+                                                                                              6.5,
+                                                                                              12,
+                                                                                              6.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "texture":  "#andesite_frame",
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0,
+                                                                                               0.46880000000000166,
+                                                                                               1.4143000000000008
+                                                                                           ]
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              11.75,
+                                                                                              7,
+                                                                                              12,
+                                                                                              7.25
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            12,
+                                                                                            7.5,
+                                                                                            11.75,
+                                                                                            7.25
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_compartment"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              12,
+                                                                                              7.5,
+                                                                                              11.75,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               }
+                                                                  },
+                                                        "rotation":  {
+                                                                         "origin":  [
+                                                                                        15.75,
+                                                                                        15.1465,
+                                                                                        0.8536
+                                                                                    ],
+                                                                         "axis":  "x",
+                                                                         "angle":  45.0,
+                                                                         "rescale":  false
+                                                                     }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     0.5,
+                                                                     0.0,
+                                                                     15.5
+                                                                 ],
+                                                        "to":  [
+                                                                   15.5,
+                                                                   16.0,
+                                                                   16.0
+                                                               ],
+                                                        "faces":  {
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              9,
+                                                                                              8,
+                                                                                              9.25,
+                                                                                              12
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "south":  {
+                                                                                    "texture":  "#andesite_frame",
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0,
+                                                                                               15,
+                                                                                               16
+                                                                                           ]
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              9.25,
+                                                                                              8,
+                                                                                              9.5,
+                                                                                              12
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               3.75,
+                                                                                               8,
+                                                                                               7.5,
+                                                                                               12
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_compartment"
+                                                                                },
+                                                                      "up":  {
+                                                                                 "texture":  "#andesite_frame",
+                                                                                 "uv":  [
+                                                                                            0,
+                                                                                            0,
+                                                                                            15,
+                                                                                            0.5
+                                                                                        ]
+                                                                             },
+                                                                      "down":  {
+                                                                                   "texture":  "#andesite_frame",
+                                                                                   "uv":  [
+                                                                                              0,
+                                                                                              0,
+                                                                                              15,
+                                                                                              0.5
+                                                                                          ]
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     0.5,
+                                                                     0.0938,
+                                                                     -0.0063
+                                                                 ],
+                                                        "to":  [
+                                                                   15.5,
+                                                                   0.5938,
+                                                                   15.4938
+                                                               ],
+                                                        "faces":  {
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              7.5,
+                                                                                              8,
+                                                                                              7.75,
+                                                                                              12
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            0,
+                                                                                            0,
+                                                                                            3.75,
+                                                                                            4
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_compartment"
+                                                                             },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              7.75,
+                                                                                              8,
+                                                                                              8,
+                                                                                              12
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_compartment"
+                                                                               },
+                                                                      "down":  {
+                                                                                   "texture":  "#andesite_frame",
+                                                                                   "uv":  [
+                                                                                              0,
+                                                                                              0,
+                                                                                              15,
+                                                                                              15.5001
+                                                                                          ]
+                                                                               },
+                                                                      "north":  {
+                                                                                    "texture":  "#andesite_frame",
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0,
+                                                                                               15,
+                                                                                               0.5
+                                                                                           ]
+                                                                                },
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               9.75,
+                                                                                               11.75,
+                                                                                               10,
+                                                                                               8
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_compartment"
+                                                                                }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     13.875,
+                                                                     0.5,
+                                                                     0.5
+                                                                 ],
+                                                        "to":  [
+                                                                   14.125,
+                                                                   14.75,
+                                                                   15.5
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               8,
+                                                                                               0,
+                                                                                               8.5,
+                                                                                               7
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              0.25,
+                                                                                              0.75,
+                                                                                              8,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               1,
+                                                                                               0.5,
+                                                                                               8
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              8,
+                                                                                              1,
+                                                                                              0.5,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            8.5,
+                                                                                            7.5,
+                                                                                            8.125,
+                                                                                            0.25
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_partition"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              8,
+                                                                                              0.5,
+                                                                                              7.5,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     12.0,
+                                                                     0.5,
+                                                                     0.5
+                                                                 ],
+                                                        "to":  [
+                                                                   12.25,
+                                                                   14.75,
+                                                                   15.5
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               8,
+                                                                                               0,
+                                                                                               8.5,
+                                                                                               7.125
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              0.25,
+                                                                                              0.625,
+                                                                                              7.75,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               0.875,
+                                                                                               0.625,
+                                                                                               1,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              8,
+                                                                                              0.875,
+                                                                                              0.5,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            8,
+                                                                                            0,
+                                                                                            8.5,
+                                                                                            7.5
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_partition"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              7.625,
+                                                                                              1,
+                                                                                              8,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     10.0,
+                                                                     0.5,
+                                                                     0.5
+                                                                 ],
+                                                        "to":  [
+                                                                   10.25,
+                                                                   14.75,
+                                                                   15.5
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0.625,
+                                                                                               0.125,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              0.25,
+                                                                                              0.625,
+                                                                                              7.75,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               0.875,
+                                                                                               0.625,
+                                                                                               1,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              8,
+                                                                                              0.875,
+                                                                                              0.5,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            8.375,
+                                                                                            0.5,
+                                                                                            8,
+                                                                                            7.5
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_partition"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              0.875,
+                                                                                              0.25,
+                                                                                              1,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     8.0,
+                                                                     0.5,
+                                                                     0.5
+                                                                 ],
+                                                        "to":  [
+                                                                   8.25,
+                                                                   14.75,
+                                                                   15.5
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0.625,
+                                                                                               0.125,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              0.25,
+                                                                                              0.625,
+                                                                                              7.75,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               0.875,
+                                                                                               0.625,
+                                                                                               1,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              8,
+                                                                                              0.875,
+                                                                                              0.5,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            8.375,
+                                                                                            0,
+                                                                                            8.5,
+                                                                                            7.5
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_partition"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              0.875,
+                                                                                              0.25,
+                                                                                              1,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     4.0,
+                                                                     0.5,
+                                                                     0.5
+                                                                 ],
+                                                        "to":  [
+                                                                   4.25,
+                                                                   14.75,
+                                                                   15.5
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0.625,
+                                                                                               0.125,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              0.25,
+                                                                                              0.625,
+                                                                                              7.75,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               0.875,
+                                                                                               0.625,
+                                                                                               1,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              8,
+                                                                                              0.875,
+                                                                                              0.5,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            8.375,
+                                                                                            0,
+                                                                                            8.5,
+                                                                                            7.5
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_partition"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              0.875,
+                                                                                              0.25,
+                                                                                              1,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     2.0,
+                                                                     0.5,
+                                                                     0.5
+                                                                 ],
+                                                        "to":  [
+                                                                   2.25,
+                                                                   14.75,
+                                                                   15.5
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               0.75,
+                                                                                               0.625,
+                                                                                               0.875,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              0.25,
+                                                                                              0.625,
+                                                                                              7.75,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               0.875,
+                                                                                               0.625,
+                                                                                               1,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              8,
+                                                                                              0.875,
+                                                                                              0.5,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            8,
+                                                                                            0,
+                                                                                            8.5,
+                                                                                            7
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_partition"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              0.875,
+                                                                                              0.25,
+                                                                                              1,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     6.0,
+                                                                     0.5,
+                                                                     0.5
+                                                                 ],
+                                                        "to":  [
+                                                                   6.25,
+                                                                   14.75,
+                                                                   15.5
+                                                               ],
+                                                        "faces":  {
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0.625,
+                                                                                               0.125,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              0.25,
+                                                                                              0.625,
+                                                                                              7.75,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               0.875,
+                                                                                               0.625,
+                                                                                               1,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_partition"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              8,
+                                                                                              0.875,
+                                                                                              0.5,
+                                                                                              8
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            8.125,
+                                                                                            0,
+                                                                                            8.5,
+                                                                                            7.5
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_partition"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              0.875,
+                                                                                              0.25,
+                                                                                              1,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_partition"
+                                                                               }
+                                                                  }
+                                                    }
+                                                ]
+                               },
+                     "glass":  {
+                                   "render_type":  "minecraft:translucent",
+                                   "textures":  {
+                                                    "particle":  "create_photonics:block/blade_battery_compartment",
+                                                    "blade_battery_compartment":  "create_photonics:block/blade_battery_compartment",
+                                                    "blade_battery_glass":  "create_photonics:block/blade_battery_glass",
+                                                    "blade_battery_partition":  "create_photonics:block/blade_battery_partition"
+                                                },
+                                   "elements":  [
+                                                    {
+                                                        "from":  [
+                                                                     0.5,
+                                                                     0.5,
+                                                                     0.0
+                                                                 ],
+                                                        "to":  [
+                                                                   15.5,
+                                                                   15.0,
+                                                                   0.5
+                                                               ],
+                                                        "faces":  {
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              0,
+                                                                                              7.5,
+                                                                                              0.25,
+                                                                                              11.25
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_glass"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               0,
+                                                                                               3.75,
+                                                                                               3.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_glass"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              7.5,
+                                                                                              0,
+                                                                                              7.75,
+                                                                                              3.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_glass"
+                                                                               },
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               0,
+                                                                                               3.75,
+                                                                                               3.75,
+                                                                                               7.5
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_glass"
+                                                                                },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            0.5,
+                                                                                            11.25,
+                                                                                            0.25,
+                                                                                            7.5
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_glass"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              0.75,
+                                                                                              7.5,
+                                                                                              0.5,
+                                                                                              11.25
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_glass"
+                                                                               }
+                                                                  }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     0.5,
+                                                                     14.5732,
+                                                                     0.4409
+                                                                 ],
+                                                        "to":  [
+                                                                   15.5312,
+                                                                   15.9874,
+                                                                   0.9409
+                                                               ],
+                                                        "faces":  {
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               5.75,
+                                                                                               7.5,
+                                                                                               6,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_glass"
+                                                                                },
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              0.75,
+                                                                                              7.5,
+                                                                                              4.5,
+                                                                                              7.75
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_glass"
+                                                                               },
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               6,
+                                                                                               7.5,
+                                                                                               6.25,
+                                                                                               7.75
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_glass"
+                                                                                },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              7.5,
+                                                                                              3.75,
+                                                                                              11.25,
+                                                                                              4
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_glass"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            7.75,
+                                                                                            7.75,
+                                                                                            7.5,
+                                                                                            4
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_glass"
+                                                                             },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              4.75,
+                                                                                              7.5,
+                                                                                              4.5,
+                                                                                              11.25
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_glass"
+                                                                               }
+                                                                  },
+                                                        "rotation":  {
+                                                                         "origin":  [
+                                                                                        8.0156,
+                                                                                        15.2803,
+                                                                                        0.6909
+                                                                                    ],
+                                                                         "axis":  "x",
+                                                                         "angle":  45.0,
+                                                                         "rescale":  false
+                                                                     }
+                                                    },
+                                                    {
+                                                        "from":  [
+                                                                     0.5,
+                                                                     15.8938,
+                                                                     0.9937
+                                                                 ],
+                                                        "to":  [
+                                                                   15.5,
+                                                                   16.0188,
+                                                                   15.4938
+                                                               ],
+                                                        "faces":  {
+                                                                      "east":  {
+                                                                                   "uv":  [
+                                                                                              4.75,
+                                                                                              7.5,
+                                                                                              5,
+                                                                                              11.25
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_glass"
+                                                                               },
+                                                                      "up":  {
+                                                                                 "uv":  [
+                                                                                            3.75,
+                                                                                            0,
+                                                                                            7.5,
+                                                                                            3.75
+                                                                                        ],
+                                                                                 "texture":  "#blade_battery_glass"
+                                                                             },
+                                                                      "west":  {
+                                                                                   "uv":  [
+                                                                                              5,
+                                                                                              7.5,
+                                                                                              5.25,
+                                                                                              11.25
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_glass"
+                                                                               },
+                                                                      "down":  {
+                                                                                   "uv":  [
+                                                                                              3.75,
+                                                                                              3.75,
+                                                                                              7.5,
+                                                                                              7.5
+                                                                                          ],
+                                                                                   "texture":  "#blade_battery_glass"
+                                                                               },
+                                                                      "north":  {
+                                                                                    "uv":  [
+                                                                                               5.5,
+                                                                                               11.25,
+                                                                                               5.25,
+                                                                                               7.5
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_glass"
+                                                                                },
+                                                                      "south":  {
+                                                                                    "uv":  [
+                                                                                               5.5,
+                                                                                               11.25,
+                                                                                               5.75,
+                                                                                               7.5
+                                                                                           ],
+                                                                                    "texture":  "#blade_battery_glass"
+                                                                                }
+                                                                  }
+                                                    }
+                                                ]
+                               }
+                 }
+}

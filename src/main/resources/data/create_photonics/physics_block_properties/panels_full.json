@@ -1,0 +1,14 @@
+{
+  "selector": "#create_photonics:photovoltaic_panels_full",
+  "properties": {
+    "sable:mass": 0.5,
+    "sable:volume": 0.0625,
+    "sable:inertia": [0.083659, 0.166667, 0.083659]
+  },
+  "overrides": {
+    "facing=north": { "sable:inertia": [0.083659, 0.083659, 0.166667] },
+    "facing=south": { "sable:inertia": [0.083659, 0.083659, 0.166667] },
+    "facing=east": { "sable:inertia": [0.166667, 0.083659, 0.083659] },
+    "facing=west": { "sable:inertia": [0.166667, 0.083659, 0.083659] }
+  }
+}

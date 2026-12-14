@@ -1,0 +1,4 @@
+# small motor materials
+newmtl small_motor_shaft
+Kd 1 1 1
+map_Kd create_photonics:block/small_motor_shaft

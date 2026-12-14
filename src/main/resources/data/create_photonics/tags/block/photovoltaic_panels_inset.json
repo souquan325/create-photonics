@@ -1,0 +1,6 @@
+{
+  "values": [
+    "create_photonics:basic_photovoltaic_panel",
+    "create_photonics:photovoltaic_panel"
+  ]
+}

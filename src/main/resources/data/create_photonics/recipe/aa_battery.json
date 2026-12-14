@@ -1,0 +1,27 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "pattern": [
+  " KK ",
+  "KPPY",
+  "KPPK",
+  " KK "
+ ],
+ "key": {
+  "K": {
+   "item": "minecraft:dried_kelp"
+  },
+  "P": {
+   "item": "create_photonics:aa_cell_pack"
+  },
+  "Y": {
+   "item": "minecraft:yellow_dye"
+  }
+ },
+ "result": {
+  "id": "create_photonics:aa_battery",
+  "count": 1
+ },
+ "show_notification": false
+}

@@ -1,0 +1,24 @@
+# small motor materials
+newmtl small_motor_body
+Kd 1 1 1
+map_Kd create_photonics:block/small_motor_body
+
+newmtl small_motor_box
+Kd 1 1 1
+map_Kd create_photonics:block/small_motor_box
+
+newmtl small_motor_cooling
+Kd 1 1 1
+map_Kd create_photonics:block/small_motor_cooling
+
+newmtl small_motor_cover
+Kd 1 1 1
+map_Kd create_photonics:block/small_motor_cover
+
+newmtl small_motor_feet
+Kd 1 1 1
+map_Kd create_photonics:block/small_motor_feet
+
+newmtl small_motor_sticker
+Kd 1 1 1
+map_Kd create_photonics:block/small_motor_sticker

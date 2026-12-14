@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " GA",
+    "GAG",
+    "AG "
+  ],
+  "key": {
+    "G": {
+      "tag": "create_photonics:gold_wires"
+    },
+    "A": {
+      "item": "create_photonics:photovoltaic_panel"
+    }
+  },
+  "result": {
+    "id": "create_photonics:photovoltaic_panel_seamless",
+    "count": 3
+  }
+}

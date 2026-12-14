@@ -1,0 +1,30 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "P": {
+      "item": "create_photonics:refined_photovoltaic_cell"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "N": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "PEP",
+    "PNP",
+    "GGG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_photonics:double_glass_photovoltaic_panel"
+  },
+  "show_notification": false
+}

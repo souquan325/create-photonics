@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create_photonics:block/double_glass_photovoltaic_panel"
+    },
+    "facing=north": {
+      "model": "create_photonics:block/double_glass_photovoltaic_panel",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "create_photonics:block/double_glass_photovoltaic_panel",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "create_photonics:block/double_glass_photovoltaic_panel",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "create_photonics:block/double_glass_photovoltaic_panel",
+      "x": 90,
+      "y": 270
+    },
+    "facing=down": {
+      "model": "create_photonics:block/double_glass_photovoltaic_panel",
+      "x": 180
+    }
+  }
+}

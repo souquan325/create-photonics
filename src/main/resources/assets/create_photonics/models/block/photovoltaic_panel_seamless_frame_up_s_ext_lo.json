@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "particle": "create_photonics:block/panel_frame_seamless",
+    "frame": "create_photonics:block/panel_frame_seamless"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        15.5
+      ],
+      "to": [
+        15.5,
+        1.25,
+        16.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#frame",
+          "uv": [
+            4.0,
+            5.0,
+            4.5,
+            5.5
+          ]
+        },
+        "north": {
+          "texture": "#frame",
+          "uv": [
+            2.0,
+            2.0,
+            8.5,
+            2.5
+          ]
+        },
+        "east": {
+          "texture": "#frame",
+          "uv": [
+            5.0,
+            4.0,
+            5.5,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#frame",
+          "uv": [
+            2.0,
+            2.5,
+            8.5,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#frame",
+          "uv": [
+            2.5,
+            9.5,
+            2.0,
+            3.0
+          ]
+        },
+        "down": {
+          "texture": "#frame",
+          "uv": [
+            3.0,
+            3.0,
+            2.5,
+            9.5
+          ]
+        }
+      }
+    }
+  ]
+}

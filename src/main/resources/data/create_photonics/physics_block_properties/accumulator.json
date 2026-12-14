@@ -1,0 +1,23 @@
+{
+  "selector": "create_photonics:accumulator",
+  "properties": {
+    "sable:mass": 0.5,
+    "sable:volume": 0.230713,
+    "sable:inertia": [
+      0.069845,
+      0.078274,
+      0.069845
+    ]
+  },
+  "overrides": {
+    "batteries=2": {
+      "sable:mass": 1.0,
+      "sable:volume": 0.461426,
+      "sable:inertia": [
+        0.101095,
+        0.140774,
+        0.101095
+      ]
+    }
+  }
+}

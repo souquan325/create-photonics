@@ -1,0 +1,43 @@
+﻿{
+    "textures":  {
+                     "particle":  "create_photonics:block/photovoltaic_panel_cells",
+                     "cells":  "create_photonics:block/photovoltaic_panel_cells",
+                     "side":  "create_photonics:block/photovoltaic_panel_side",
+                     "bottom":  "create_photonics:block/photovoltaic_panel_bottom"
+                 },
+    "elements":  [
+                     {
+                         "from":  [
+                                      1,
+                                      0,
+                                      1
+                                  ],
+                         "to":  [
+                                    15,
+                                    1,
+                                    15
+                                ],
+                         "faces":  {
+                                       "up":  {
+                                                  "texture":  "#cells",
+                                                  "uv":  [
+                                                             1,
+                                                             1,
+                                                             15,
+                                                             15
+                                                         ]
+                                              },
+                                       "down":  {
+                                                    "texture":  "#bottom",
+                                                    "uv":  [
+                                                               1,
+                                                               1,
+                                                               15,
+                                                               15
+                                                           ],
+                                                    "cullface":  "down"
+                                                }
+                                   }
+                     }
+                 ]
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "create_photonics:fan_hat",
+    "create_photonics:solar_fan_hat"
+  ]
+}

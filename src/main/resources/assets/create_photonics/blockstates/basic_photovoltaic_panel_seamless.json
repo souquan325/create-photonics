@@ -1,0 +1,1304 @@
+{
+    "multipart":  [
+                      {
+                          "when":  {
+                                       "facing":  "up"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_base_core"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "north":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_base_edge_north"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_base_edge_south"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_base_edge_east"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "west":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_base_edge_west"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_north_core"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_north_edge_up"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "down":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_north_edge_down"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_north_edge_east"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "west":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_north_edge_west"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_south_core"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_south_edge_up"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "down":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_south_edge_down"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_south_edge_east"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "west":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_south_edge_west"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_east_core"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_east_edge_up"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "down":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_east_edge_down"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "north":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_east_edge_north"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_east_edge_south"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_west_core"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_west_edge_up"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "down":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_west_edge_down"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "north":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_west_edge_north"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/basic_photovoltaic_panel_seamless_side_west_edge_south"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "north":  "false",
+                                       "west":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_n_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "north":  "false",
+                                       "west":  "false",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_n_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "north":  "false",
+                                       "west":  "true",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_n_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "north":  "false",
+                                       "west":  "true",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_n_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "south":  "false",
+                                       "west":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_s_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "south":  "false",
+                                       "west":  "false",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_s_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "south":  "false",
+                                       "west":  "true",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_s_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "south":  "false",
+                                       "west":  "true",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_s_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "west":  "false",
+                                       "north":  "false",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_w_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "west":  "false",
+                                       "north":  "false",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_w_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "west":  "false",
+                                       "north":  "true",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_w_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "west":  "false",
+                                       "north":  "true",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_w_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "east":  "false",
+                                       "north":  "false",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_e_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "east":  "false",
+                                       "north":  "false",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_e_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "east":  "false",
+                                       "north":  "true",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_e_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "east":  "false",
+                                       "north":  "true",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_e_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "north":  "false",
+                                       "west":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_c_nw"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "north":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_c_ne"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "south":  "false",
+                                       "west":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_c_sw"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "up",
+                                       "south":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_up_c_se"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "down":  "false",
+                                       "west":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_n_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "down":  "false",
+                                       "west":  "false",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_n_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "down":  "false",
+                                       "west":  "true",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_n_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "down":  "false",
+                                       "west":  "true",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_n_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "up":  "false",
+                                       "west":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_s_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "up":  "false",
+                                       "west":  "false",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_s_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "up":  "false",
+                                       "west":  "true",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_s_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "up":  "false",
+                                       "west":  "true",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_s_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "west":  "false",
+                                       "down":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_w_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "west":  "false",
+                                       "down":  "false",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_w_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "west":  "false",
+                                       "down":  "true",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_w_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "west":  "false",
+                                       "down":  "true",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_w_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "east":  "false",
+                                       "down":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_e_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "east":  "false",
+                                       "down":  "false",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_e_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "east":  "false",
+                                       "down":  "true",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_e_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "east":  "false",
+                                       "down":  "true",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_e_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "down":  "false",
+                                       "west":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_c_nw"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "down":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_c_ne"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "up":  "false",
+                                       "west":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_c_sw"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "north",
+                                       "up":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_north_c_se"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "down":  "false",
+                                       "west":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_n_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "down":  "false",
+                                       "west":  "false",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_n_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "down":  "false",
+                                       "west":  "true",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_n_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "down":  "false",
+                                       "west":  "true",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_n_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "up":  "false",
+                                       "west":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_s_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "up":  "false",
+                                       "west":  "false",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_s_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "up":  "false",
+                                       "west":  "true",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_s_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "up":  "false",
+                                       "west":  "true",
+                                       "east":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_s_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "west":  "false",
+                                       "down":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_w_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "west":  "false",
+                                       "down":  "false",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_w_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "west":  "false",
+                                       "down":  "true",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_w_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "west":  "false",
+                                       "down":  "true",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_w_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "east":  "false",
+                                       "down":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_e_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "east":  "false",
+                                       "down":  "false",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_e_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "east":  "false",
+                                       "down":  "true",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_e_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "east":  "false",
+                                       "down":  "true",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_e_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "down":  "false",
+                                       "west":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_c_nw"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "down":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_c_ne"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "up":  "false",
+                                       "west":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_c_sw"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "south",
+                                       "up":  "false",
+                                       "east":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_south_c_se"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "north":  "false",
+                                       "down":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_n_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "north":  "false",
+                                       "down":  "false",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_n_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "north":  "false",
+                                       "down":  "true",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_n_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "north":  "false",
+                                       "down":  "true",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_n_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "south":  "false",
+                                       "down":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_s_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "south":  "false",
+                                       "down":  "false",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_s_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "south":  "false",
+                                       "down":  "true",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_s_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "south":  "false",
+                                       "down":  "true",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_s_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "down":  "false",
+                                       "north":  "false",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_w_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "down":  "false",
+                                       "north":  "false",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_w_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "down":  "false",
+                                       "north":  "true",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_w_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "down":  "false",
+                                       "north":  "true",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_w_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "up":  "false",
+                                       "north":  "false",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_e_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "up":  "false",
+                                       "north":  "false",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_e_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "up":  "false",
+                                       "north":  "true",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_e_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "up":  "false",
+                                       "north":  "true",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_e_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "north":  "false",
+                                       "down":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_c_nw"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "north":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_c_ne"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "south":  "false",
+                                       "down":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_c_sw"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "east",
+                                       "south":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_east_c_se"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "north":  "false",
+                                       "down":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_n_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "north":  "false",
+                                       "down":  "false",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_n_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "north":  "false",
+                                       "down":  "true",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_n_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "north":  "false",
+                                       "down":  "true",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_n_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "south":  "false",
+                                       "down":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_s_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "south":  "false",
+                                       "down":  "false",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_s_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "south":  "false",
+                                       "down":  "true",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_s_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "south":  "false",
+                                       "down":  "true",
+                                       "up":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_s_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "down":  "false",
+                                       "north":  "false",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_w_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "down":  "false",
+                                       "north":  "false",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_w_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "down":  "false",
+                                       "north":  "true",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_w_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "down":  "false",
+                                       "north":  "true",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_w_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "up":  "false",
+                                       "north":  "false",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_e_base"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "up":  "false",
+                                       "north":  "false",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_e_ext_hi"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "up":  "false",
+                                       "north":  "true",
+                                       "south":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_e_ext_lo"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "up":  "false",
+                                       "north":  "true",
+                                       "south":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_e_ext_both"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "north":  "false",
+                                       "down":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_c_nw"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "north":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_c_ne"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "south":  "false",
+                                       "down":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_c_sw"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "facing":  "west",
+                                       "south":  "false",
+                                       "up":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "create_photonics:block/photovoltaic_panel_seamless_frame_west_c_se"
+                                    }
+                      }
+                  ]
+}

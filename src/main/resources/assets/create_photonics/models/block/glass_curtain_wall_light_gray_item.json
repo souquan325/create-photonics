@@ -1,0 +1,5 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "render_type": "minecraft:translucent",
+ "textures": { "all": "create_photonics:block/glass_curtain_wall_light_gray", "particle": "create_photonics:block/glass_curtain_wall_light_gray" }
+}

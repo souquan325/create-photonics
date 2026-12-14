@@ -1,0 +1,175 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "create:andesite_alloy_block"
+ },
+ "transitional_item": {
+  "id": "create_photonics:blade_battery_frame_incomplete"
+ },
+ "loops": 1,
+ "results": [
+  {
+   "id": "create_photonics:blade_battery_frame"
+  }
+ ],
+ "sequence": [
+  {
+   "type": "create:cutting",
+   "ingredients": [
+    {
+     "item": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ],
+   "processing_time": 50,
+   "results": [
+    {
+     "id": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "create_photonics:blade_battery_frame_incomplete"
+    },
+    {
+     "item": "create:golden_sheet"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "create_photonics:blade_battery_frame_incomplete"
+    },
+    {
+     "item": "create:iron_sheet"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "create_photonics:blade_battery_frame_incomplete"
+    },
+    {
+     "item": "create:iron_sheet"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "create_photonics:blade_battery_frame_incomplete"
+    },
+    {
+     "item": "create:iron_sheet"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "create_photonics:blade_battery_frame_incomplete"
+    },
+    {
+     "item": "create:iron_sheet"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "create_photonics:blade_battery_frame_incomplete"
+    },
+    {
+     "item": "create:iron_sheet"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "create_photonics:blade_battery_frame_incomplete"
+    },
+    {
+     "item": "create:iron_sheet"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "create_photonics:blade_battery_frame_incomplete"
+    },
+    {
+     "item": "create:iron_sheet"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "create_photonics:blade_battery_frame_incomplete"
+    },
+    {
+     "item": "minecraft:glass_pane"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:blade_battery_frame_incomplete"
+    }
+   ]
+  }
+ ]
+}

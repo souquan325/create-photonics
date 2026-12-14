@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "Z",
+  "R",
+  "C"
+ ],
+ "key": {
+  "Z": {
+   "item": "create:zinc_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "C": {
+   "item": "create:copper_sheet"
+  }
+ },
+ "result": {
+  "id": "create_photonics:battery_laminate",
+  "count": 1
+ }
+}

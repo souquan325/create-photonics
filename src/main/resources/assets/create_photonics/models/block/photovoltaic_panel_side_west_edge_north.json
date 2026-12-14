@@ -1,0 +1,32 @@
+﻿{
+    "textures":  {
+                     "particle":  "create_photonics:block/photovoltaic_panel_cells",
+                     "cells":  "create_photonics:block/photovoltaic_panel_cells",
+                     "side":  "create_photonics:block/photovoltaic_panel_side"
+                 },
+    "elements":  [
+                     {
+                         "from":  [
+                                      15,
+                                      1,
+                                      1
+                                  ],
+                         "to":  [
+                                    16,
+                                    15,
+                                    15
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#side",
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                16
+                                                            ]
+                                                 }
+                                   }
+                     }
+                 ]
+}

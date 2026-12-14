@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "DDD",
+    "WEW",
+    "KJ "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:daylight_detector"
+    },
+    "W": {
+      "tag": "create_photonics:copper_wires"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "J": {
+      "item": "create:copper_nugget"
+    }
+  },
+  "result": {
+    "id": "create_photonics:basic_photovoltaic_panel",
+    "count": 1
+  }
+}

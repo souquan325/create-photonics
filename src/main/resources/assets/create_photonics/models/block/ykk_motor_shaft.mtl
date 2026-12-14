@@ -1,0 +1,4 @@
+# YKK motor materials
+newmtl ykk_shaft
+Kd 1 1 1
+map_Kd create_photonics:block/ykk_shaft

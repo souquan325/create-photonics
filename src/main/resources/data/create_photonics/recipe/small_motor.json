@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    " II ",
+    "IPPI",
+    "BBBB",
+    "IPPI",
+    " II "
+  ],
+  "key": {
+    "I": { "item": "create:iron_sheet" },
+    "P": { "item": "minecraft:copper_block" },
+    "B": { "item": "minecraft:iron_block" }
+  },
+  "result": {
+    "id": "create_photonics:small_motor",
+    "count": 1
+  },
+  "show_notification": false
+}

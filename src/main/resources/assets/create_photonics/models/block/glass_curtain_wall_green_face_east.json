@@ -1,0 +1,11 @@
+{
+    "parent": "block/block",
+    "render_type": "minecraft:translucent",
+    "textures": { "all": "create_photonics:block/glass_curtain_wall_green", "particle": "create_photonics:block/glass_curtain_wall_green" },
+    "elements": [
+        {
+            "from": [0, 0, 0], "to": [16, 16, 16],
+            "faces": { "east": { "texture": "#all", "uv": [0, 0, 16, 16] } }
+        }
+    ]
+}

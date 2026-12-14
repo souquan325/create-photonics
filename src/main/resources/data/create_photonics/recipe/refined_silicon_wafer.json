@@ -1,0 +1,14 @@
+{
+  "type": "create:haunting",
+  "ingredients": [
+    {
+      "item": "create_photonics:silicon_wafer"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_photonics:refined_silicon_wafer",
+      "count": 1
+    }
+  ]
+}

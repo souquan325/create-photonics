@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "create_photonics:block/small_motor" },
+    "facing=east": { "model": "create_photonics:block/small_motor" },
+    "facing=south": { "model": "create_photonics:block/small_motor" },
+    "facing=west": { "model": "create_photonics:block/small_motor" },
+    "facing=up": { "model": "create_photonics:block/small_motor" },
+    "facing=down": { "model": "create_photonics:block/small_motor" }
+  }
+}

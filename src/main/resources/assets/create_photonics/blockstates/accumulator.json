@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "batteries=1,facing=north": {
+      "model": "create_photonics:block/accumulator_single"
+    },
+    "batteries=1,facing=east": {
+      "model": "create_photonics:block/accumulator_single",
+      "y": 90
+    },
+    "batteries=1,facing=south": {
+      "model": "create_photonics:block/accumulator_single",
+      "y": 180
+    },
+    "batteries=1,facing=west": {
+      "model": "create_photonics:block/accumulator_single",
+      "y": 270
+    },
+    "batteries=2,facing=north": {
+      "model": "create_photonics:block/accumulator_two"
+    },
+    "batteries=2,facing=east": {
+      "model": "create_photonics:block/accumulator_two",
+      "y": 90
+    },
+    "batteries=2,facing=south": {
+      "model": "create_photonics:block/accumulator_two",
+      "y": 180
+    },
+    "batteries=2,facing=west": {
+      "model": "create_photonics:block/accumulator_two",
+      "y": 270
+    }
+  }
+}

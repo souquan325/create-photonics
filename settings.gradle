@@ -1,0 +1,24 @@
+pluginManagement {
+    repositories {
+        maven { name = 'NeoForgedPlugins'; url = 'https://neoforged.forgecdn.net/releases/' }
+        maven { url = 'https://plugins.gradle.org/m2/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+// 依赖解析只用下面这些仓库（屏蔽插件自带的 maven.neoforged.net，国内直连不通）
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        // 发布版已移除本机离线仓库（LocalFillIn）；本地如需离线仓库请自行在此添加
+        maven { name = 'MojangLibraries'; url = 'https://libraries.minecraft.net/' }
+        maven { name = 'NeoForged'; url = 'https://neoforged.forgecdn.net/releases/' }
+        maven { name = 'CreateMaven'; url = 'https://maven.createmod.net' }
+        maven { name = 'Ithundxr'; url = 'https://maven.ithundxr.dev/snapshots' }
+        maven { name = 'BMCLAPI'; url = 'https://bmclapi2.bangbang93.com/maven/' }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'create_photonics'

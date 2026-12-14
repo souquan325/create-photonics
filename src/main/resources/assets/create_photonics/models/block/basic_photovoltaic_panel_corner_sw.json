@@ -1,0 +1,79 @@
+{
+  "textures": {
+    "particle": "create_photonics:block/basic_photovoltaic_panel_cells",
+    "cells": "create_photonics:block/basic_photovoltaic_panel_cells",
+    "side": "create_photonics:block/basic_photovoltaic_panel_side",
+    "bottom": "create_photonics:block/basic_photovoltaic_panel_bottom"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        15
+      ],
+      "to": [
+        1,
+        1,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cells",
+          "uv": [
+            0,
+            15,
+            1,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#bottom",
+          "uv": [
+            0,
+            15,
+            1,
+            16
+          ],
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            15,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            15,
+            0,
+            16,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

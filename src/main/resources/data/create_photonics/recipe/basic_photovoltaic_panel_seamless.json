@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " WP",
+    "WPW",
+    "PW "
+  ],
+  "key": {
+    "W": {
+      "tag": "create_photonics:copper_wires"
+    },
+    "P": {
+      "item": "create_photonics:basic_photovoltaic_panel"
+    }
+  },
+  "result": {
+    "id": "create_photonics:basic_photovoltaic_panel_seamless",
+    "count": 3
+  }
+}

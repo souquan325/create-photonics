@@ -1,0 +1,41 @@
+{
+  "selector": "create_photonics:blade_battery_module",
+  "properties": {
+    "sable:mass": 0.5,
+    "sable:volume": 0.156951,
+    "sable:inertia": [
+      0.073902,
+      0.139717,
+      0.067276
+    ]
+  },
+  "overrides": {
+    "modules=2": {
+      "sable:mass": 1.0,
+      "sable:volume": 0.313903,
+      "sable:inertia": [
+        0.076099,
+        0.139717,
+        0.069473
+      ]
+    },
+    "modules=3": {
+      "sable:mass": 1.5,
+      "sable:volume": 0.470854,
+      "sable:inertia": [
+        0.079762,
+        0.139717,
+        0.073135
+      ]
+    },
+    "modules=4": {
+      "sable:mass": 2.0,
+      "sable:volume": 0.627806,
+      "sable:inertia": [
+        0.084889,
+        0.139717,
+        0.078262
+      ]
+    }
+  }
+}

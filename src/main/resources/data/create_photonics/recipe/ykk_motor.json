@@ -1,0 +1,30 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    " III ",
+    "IWWFI",
+    "BGGAI",
+    "KNNNN",
+    "BGGCI",
+    "IWWII",
+    " BB  "
+  ],
+  "key": {
+    "I": { "item": "create:iron_sheet" },
+    "W": { "tag": "create_photonics:gold_wires" },
+    "F": { "item": "create:encased_fan" },
+    "B": { "item": "minecraft:iron_block" },
+    "G": { "item": "minecraft:gold_block" },
+    "A": { "item": "create:andesite_alloy" },
+    "K": { "item": "create:andesite_alloy_block" },
+    "N": { "item": "minecraft:netherite_ingot" },
+    "C": { "item": "minecraft:coal_block" }
+  },
+  "result": {
+    "id": "create_photonics:ykk_motor",
+    "count": 1
+  },
+  "show_notification": false
+}

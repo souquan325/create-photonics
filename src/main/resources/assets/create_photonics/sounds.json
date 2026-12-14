@@ -1,0 +1,50 @@
+{
+  "ykk_motor_start": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "create_photonics:ykk_motor_start",
+        "stream": true
+      }
+    ]
+  },
+  "ykk_motor_loop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "create_photonics:ykk_motor_loop"
+      }
+    ]
+  },
+  "small_motor_start": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "create_photonics:small_motor_start",
+        "stream": true
+      }
+    ]
+  },
+  "small_motor_loop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "create_photonics:small_motor_loop"
+      }
+    ]
+  },
+  "hat_sniffle": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "create_photonics:hat_sniffle_1"
+      },
+      {
+        "name": "create_photonics:hat_sniffle_2"
+      },
+      {
+        "name": "create_photonics:hat_sniffle_3"
+      }
+    ]
+  }
+}

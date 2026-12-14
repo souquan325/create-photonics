@@ -1,0 +1,13 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    { "item": "create_photonics:silicon_block" },
+    { "item": "create_photonics:silicon_block" },
+    { "item": "create_photonics:silicon_block" }
+  ],
+  "results": [
+    { "id": "create_photonics:refined_silicon_block", "count": 1 }
+  ],
+  "processingTime": 200
+}

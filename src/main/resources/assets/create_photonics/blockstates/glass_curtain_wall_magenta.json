@@ -1,0 +1,10 @@
+{
+ "multipart": [
+  { "when": { "north": "false" }, "apply": { "model": "create_photonics:block/glass_curtain_wall_magenta_face_north" } },
+  { "when": { "south": "false" }, "apply": { "model": "create_photonics:block/glass_curtain_wall_magenta_face_south" } },
+  { "when": { "east": "false" }, "apply": { "model": "create_photonics:block/glass_curtain_wall_magenta_face_east" } },
+  { "when": { "west": "false" }, "apply": { "model": "create_photonics:block/glass_curtain_wall_magenta_face_west" } },
+  { "when": { "up": "false" }, "apply": { "model": "create_photonics:block/glass_curtain_wall_magenta_face_up" } },
+  { "when": { "down": "false" }, "apply": { "model": "create_photonics:block/glass_curtain_wall_magenta_face_down" } }
+ ]
+}

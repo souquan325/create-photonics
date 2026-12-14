@@ -1,0 +1,32 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "pattern": [
+  "K ",
+  "TC",
+  "TB",
+  "TK",
+  "TC",
+  "K "
+ ],
+ "key": {
+  "T": {
+   "item": "create_photonics:thin_battery_laminate"
+  },
+  "C": {
+   "item": "create:copper_sheet"
+  },
+  "B": {
+   "item": "minecraft:blue_dye"
+  },
+  "K": {
+   "item": "minecraft:dried_kelp"
+  }
+ },
+ "result": {
+  "id": "create_photonics:blade_battery_module",
+  "count": 1
+ },
+ "show_notification": false
+}

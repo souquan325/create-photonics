@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "create_photonics:refined_silicon_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_photonics:silicon_wafer",
+      "count": 16
+    }
+  ],
+  "processingTime": 200
+}

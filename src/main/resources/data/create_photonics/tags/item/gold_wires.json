@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "createaddition:gold_wire",
+      "required": false
+    },
+    {
+      "id": "create_photonics:gold_wire",
+      "required": false
+    }
+  ]
+}

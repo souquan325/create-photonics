@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "create_photonics:aa_cell"
+  },
+  {
+   "item": "create_photonics:aa_cell"
+  },
+  {
+   "item": "create_photonics:aa_cell"
+  },
+  {
+   "item": "create_photonics:aa_cell"
+  },
+  {
+   "item": "create_photonics:aa_cell"
+  },
+  {
+   "item": "create_photonics:aa_cell"
+  },
+  {
+   "item": "create_photonics:aa_cell"
+  },
+  {
+   "item": "create_photonics:aa_cell"
+  },
+  {
+   "item": "create_photonics:aa_cell"
+  }
+ ],
+ "result": {
+  "id": "create_photonics:aa_cell_pack",
+  "count": 1
+ }
+}

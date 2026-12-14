@@ -1,0 +1,82 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "create_photonics:battery_laminate"
+ },
+ "transitional_item": {
+  "id": "create_photonics:battery_laminate_incomplete"
+ },
+ "loops": 1,
+ "results": [
+  {
+   "id": "create_photonics:thin_battery_laminate"
+  }
+ ],
+ "sequence": [
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "create_photonics:battery_laminate_incomplete"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:battery_laminate_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "create_photonics:battery_laminate_incomplete"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:battery_laminate_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "create_photonics:battery_laminate_incomplete"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:battery_laminate_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "create_photonics:battery_laminate_incomplete"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:battery_laminate_incomplete"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "create_photonics:battery_laminate_incomplete"
+    }
+   ],
+   "results": [
+    {
+     "id": "create_photonics:battery_laminate_incomplete"
+    }
+   ]
+  }
+ ]
+}

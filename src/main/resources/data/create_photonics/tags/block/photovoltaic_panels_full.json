@@ -1,0 +1,7 @@
+{
+  "values": [
+    "create_photonics:basic_photovoltaic_panel_seamless",
+    "create_photonics:photovoltaic_panel_seamless",
+    "create_photonics:double_glass_photovoltaic_panel"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create_photonics:block/ykk_motor"
+    },
+    "facing=east": {
+      "model": "create_photonics:block/ykk_motor"
+    },
+    "facing=south": {
+      "model": "create_photonics:block/ykk_motor"
+    },
+    "facing=west": {
+      "model": "create_photonics:block/ykk_motor"
+    }
+  }
+}

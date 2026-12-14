@@ -1,0 +1,28 @@
+# YKK motor materials
+newmtl ykk_body
+Kd 1 1 1
+map_Kd create_photonics:block/ykk_body
+
+newmtl ykk_bottom_plate
+Kd 1 1 1
+map_Kd create_photonics:block/ykk_bottom_plate
+
+newmtl ykk_junction_box
+Kd 1 1 1
+map_Kd create_photonics:block/ykk_junction_box
+
+newmtl ykk_lid
+Kd 1 1 1
+map_Kd create_photonics:block/ykk_lid
+
+newmtl ykk_little_box
+Kd 1 1 1
+map_Kd create_photonics:block/ykk_little_box
+
+newmtl ykk_nameplate
+Kd 1 1 1
+map_Kd create_photonics:block/ykk_nameplate
+
+newmtl ykk_trapezoid
+Kd 1 1 1
+map_Kd create_photonics:block/ykk_trapezoid

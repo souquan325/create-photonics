@@ -1,0 +1,30 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "pattern": [
+  " CC ",
+  "KPPK",
+  "KIIK",
+  " KK "
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "K": {
+   "item": "minecraft:dried_kelp"
+  },
+  "P": {
+   "item": "create_photonics:aa_cell_pack"
+  },
+  "I": {
+   "item": "create:iron_sheet"
+  }
+ },
+ "result": {
+  "id": "create_photonics:accumulator",
+  "count": 1
+ },
+ "show_notification": false
+}

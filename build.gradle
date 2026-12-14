@@ -1,0 +1,135 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven { url = 'https://maven.createmod.net' }
+    maven { url = 'https://maven.ithundxr.dev/snapshots' }
+    maven { url = 'https://neoforged.forgecdn.net/releases/' }
+    mavenCentral()
+}
+
+dependencies {
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
+    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
+    // Curios（头饰栏）—— **compileOnly**：只在编译期用，绝不进发布 jar。
+    // 没装 Curios 的整合包照常运行：所有引用 Curios 的字节码都关在 compat 的嵌套类里，
+    // 只有 ModList 检测到 curios 时才会被类加载（见 compat/CuriosCompat）。
+    compileOnly files('libs/curios-neoforge-9.5.1+1.21.1.jar')
+}
+
+// ── Sable 升力接口的编译桩 ──────────────────────────────────────────────────
+// 本模组不硬依赖 Sable，但「提供升力」要求方块真的 implements 那两个接口
+// （Sable 用 instanceof 判定，反射伪造不了）。所以只把接口签名做成编译桩：
+//   libs/sable-api/src/**      桩源码（纯文本，可审查）
+//   libs/sable-api/classes/**  本任务产物，只在编译期可见，绝不进包
+// 运行期桩类不存在也没关系 —— 真实接口来自 Sable 的 jar，同名解析；
+// 未装 Sable 时 SableLiftCompat 根本不会去加载实现类。
+//
+// 为什么不用独立 sourceSet：sourceSet 的 compileClasspath 必然包含自己的 output，
+// 而它又要吃 main 的 compileClasspath，会形成 compileJava ⇄ stub 的任务环。
+// 这里用一个独立的 JavaCompile，classpath 显式从 main 里剔掉桩目录，环就断了。
+tasks.register('compileSableStub', JavaCompile) {
+    source = fileTree('libs/sable-api/src') { include '**/*.java' }
+    classpath = sourceSets.main.compileClasspath.filter {
+        !it.path.replace('\\', '/').contains('sable-api')
+    }
+    destinationDirectory = file('libs/sable-api/classes')
+    options.encoding = 'UTF-8'
+    // 只是几个接口，没必要参与主源码的增量分析
+    options.incremental = false
+}
+
+dependencies {
+    compileOnly files('libs/sable-api/classes')
+}
+
+tasks.named('compileJava') {
+    dependsOn 'compileSableStub'
+}
+
+// GameTest 说明：
+// 独立 sourceSet（src/gametest）实测无效 —— NeoForge 的注解扫描走 ModFileScanData，
+// 只覆盖 mod 自身的根（main 源集）。放在额外 sourceSet 里的 @GameTestHolder 类
+// 虽然能编译、能进运行期 classpath，但永远不会被 GameTestHooks 发现，
+// 表现为测试数不变、日志出现 "Enabled Gametest Namespaces: []" 且没有自己的用例。
+// 因此测试类与结构模板放在 main 源集，由下面的 jar.exclude 保证不进入正式发布包。
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', mod_id, '--all',
+                '--output', file('src/generated/resources/').getAbsolutePath(),
+                '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// 测试资产只服务于 dev 环境的 runGameTestServer，不随发布包分发。
+// 结构模板统一以 panelarena 开头，便于后续新增测试模板时自动排除。
+tasks.named('jar', Jar) {
+    exclude 'com/example/createphotonics/gametest/**'
+    exclude 'data/create_photonics/structure/panelarena*.nbt'
+    // 贴图调整时留下的备份文件（tools/brighten_basic_cells.py 生成），不属于发布内容
+    exclude '**/*.bak'
+}
+
+tasks.withType(ProcessResources).configureEach {
+    // 显式声明写端编码。不写会退到平台默认（Windows 上是 GBK），
+    // 且 expand 的产物编码就不再有保证 —— 与 gradle.properties 的 \uXXXX 一起
+    // 才能保证包内 TOML 是纯 UTF-8。
+    filteringCharset = 'UTF-8'
+
+    var replaceProperties = [
+        minecraft_version: minecraft_version,
+        neo_version      : neo_version,
+        mod_id           : mod_id,
+        mod_name         : mod_name,
+        mod_license      : 'MIT',
+        mod_version      : mod_version,
+        mod_authors      : mod_authors,
+        mod_description  : mod_description,
+        create_version   : create_version,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties
+    }
+}

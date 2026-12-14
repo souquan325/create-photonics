@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SWS",
+    "WEW",
+    "SJS"
+  ],
+  "key": {
+    "S": {
+      "item": "create_photonics:photovoltaic_cell"
+    },
+    "W": {
+      "tag": "create_photonics:gold_wires"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "J": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "id": "create_photonics:photovoltaic_panel",
+    "count": 1
+  }
+}
