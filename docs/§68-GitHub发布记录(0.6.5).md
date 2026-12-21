@@ -41,5 +41,17 @@
 
 ## 68.4 后续
 
-- 本次只更新**源码（main 分支）**：**没有**创建 GitHub Release / tag（用户只要求"更新源码"；需要的话可再按 0.6.1 的方式建 `v0.6.5` Release 并附 jar）。
-- 本记录另以 `docs: add GitHub release record (0.6.5)` 提交推送到 `main`。
+- 本次先只更新源码（`main`）；随后用户"继续"→ 又补建了 GitHub Release（见 68.5）。
+- 本记录以 `docs: add GitHub release record (0.6.5)` 提交推送到 `main`。
+
+## 68.5 GitHub Release v0.6.5（2026-12-22，用户"继续"）
+
+| 项 | 内容 |
+|---|---|
+| Release | **v0.6.5** — https://github.com/souquan325/create-photonics/releases/tag/v0.6.5 （release id `491676095`） |
+| tag | `v0.6.5` → commit **`0ec15e3`**（未新建轻量/附注 tag 对象，Release API 创建） |
+| 名称 / 状态 | `Create: Photonics 0.6.5`；draft=false、prerelease=false |
+| 说明 | 0.6.5 changelog（英文，含 0.6.2–0.6.5；来源 `.tmp-browser/curseforge-changelog-0.6.5.md`；首次上传带 UTF-8 BOM 已 PATCH 掉） |
+| 附件 | `create_photonics-0.6.5.jar`，**1,389,304 B**，state=**uploaded**（asset id `917351243`） |
+| 下载 | https://github.com/souquan325/create-photonics/releases/download/v0.6.5/create_photonics-0.6.5.jar |
+| 凭据 | 走 GCM 已存的 OAuth token（`gho_…`）调 GitHub API；token 不落盘（Node 脚本从环境变量读取，脚本 `gh-release-065.mjs` / `gh-release-verify.mjs` / `gh-release-body-fix.mjs` 在 `.tmp-browser/`） |
