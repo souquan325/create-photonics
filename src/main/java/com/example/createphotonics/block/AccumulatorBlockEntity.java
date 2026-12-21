@@ -12,6 +12,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -79,6 +80,13 @@ public class AccumulatorBlockEntity extends BlockEntity {
      */
     private int redstoneSignal = SIGNAL_UNKNOWN;
     private int redstoneTicker;
+
+    // ---- 相邻储能能力缓存（0.6.4）：每 tick 只做 6 次缓存比对，不再每 tick 查能力
+    private static final int SINK_RECHECK_TICKS = 200;
+    private final IEnergyStorage[] sinkCache = new IEnergyStorage[6];
+    private final BlockPos[] sinkPos = new BlockPos[6];
+    private final long[] sinkTick = new long[6];
+    private final boolean[] sinkKnown = new boolean[6];
 
     public AccumulatorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlocks.ACCUMULATOR_BE.get(), pos, state);
@@ -164,6 +172,8 @@ public class AccumulatorBlockEntity extends BlockEntity {
     /** 清空阵列缓存（邻居变化 / 节数变化时调用） */
     public void invalidateBank() {
         cachedBank = null;
+        // 邻居变了 → 六面储能能力缓存一并作废（与红石、阵列缓存同一个失效点）
+        Arrays.fill(sinkKnown, false);
     }
 
     public List<BlockPos> bank() {
@@ -383,19 +393,46 @@ public class AccumulatorBlockEntity extends BlockEntity {
         if (level.isClientSide()) {
             return;
         }
-        // 首次补读 + 低频兜底：红石变化不一定给本块发 neighborChanged
-        if (be.redstoneSignal == SIGNAL_UNKNOWN) {
-            be.refreshRedstone();
-        } else if (++be.redstoneTicker >= REDSTONE_RECHECK_TICKS) {
-            be.redstoneTicker = 0;
-            be.refreshRedstone();
-        }
-
+        // 0.6.4：ticker 仍挂在每一块上（getTicker 只能按方块整体挂/不挂），但非首块在**最前面**直接返回：
+        // 不读红石、不查阵列、不碰能力。红石由首块统一刷新（20 tick 一次，包含所有成员）。
         List<BlockPos> bank = be.bank();
         if (bank.isEmpty() || !be.worldPosition.equals(bank.get(0))) {
             return;                     // 只由首块编排，避免 N 块各推一次
         }
-        int signal = be.arrayRedstoneSignal(bank);
+        // 首块：一趟解析成员 BE（后续红石/能量/推送都复用这份引用，不再重复 getBlockEntity）
+        List<AccumulatorBlockEntity> members = new ArrayList<>(bank.size());
+        boolean unknownSignal = false;
+        for (BlockPos p : bank) {
+            AccumulatorBlockEntity member = p.equals(be.worldPosition) ? be : beAt(level, p);
+            if (member == null) {
+                continue;
+            }
+            members.add(member);
+            if (member.redstoneSignal == SIGNAL_UNKNOWN) {
+                unknownSignal = true;
+            }
+        }
+        if (members.isEmpty()) {
+            return;
+        }
+        // 红石：首次补读（dirty 时立即补齐）、之后 20 tick 由首块统一刷全体成员
+        if (be.redstoneTicker >= REDSTONE_RECHECK_TICKS) {
+            be.redstoneTicker = 0;
+            unknownSignal = true;
+        } else {
+            be.redstoneTicker++;
+        }
+        if (unknownSignal) {
+            for (AccumulatorBlockEntity member : members) {
+                member.refreshRedstone();
+            }
+        }
+        int signal = 0;
+        int available = 0;
+        for (AccumulatorBlockEntity member : members) {
+            signal = Math.max(signal, Math.max(0, member.redstoneSignal));
+            available += member.energy;
+        }
         if (signal <= 0) {
             return;
         }
@@ -403,19 +440,47 @@ public class AccumulatorBlockEntity extends BlockEntity {
         if (budget <= 0) {
             return;
         }
-        int available = be.bankEnergy();
-        for (BlockPos p : bank) {
+        for (AccumulatorBlockEntity member : members) {
             if (budget <= 0 || available <= 0) {
                 return;
-            }
-            AccumulatorBlockEntity member = p.equals(be.worldPosition) ? be : beAt(level, p);
-            if (member == null) {
-                continue;
             }
             int moved = member.pushFromOwnFaces(level, Math.min(budget, available));
             budget -= moved;
             available -= moved;
         }
+    }
+
+    /**
+     * 取某个方向相邻方块的 FE 能力，带缓存（0.6.4，与光伏同款）：
+     * 命中缓存时只比较 tick + 校验区块加载；查不到/不能收电的结果也缓存。
+     * 邻居变化由方块 {@code neighborChanged} → {@link #invalidateBank()} 立即作废。
+     */
+    private IEnergyStorage cachedSink(Level level, Direction d) {
+        int i = d.ordinal();
+        long now = level.getGameTime();
+        BlockPos cached = sinkPos[i];
+        if (sinkKnown[i] && now - sinkTick[i] < SINK_RECHECK_TICKS) {
+            IEnergyStorage storage = sinkCache[i];
+            return storage != null && !level.isLoaded(cached) ? null : storage;
+        }
+        BlockPos n = worldPosition.relative(d);
+        sinkPos[i] = n.immutable();
+        sinkKnown[i] = true;
+        sinkTick[i] = now;
+        IEnergyStorage found = null;
+        if (level.isLoaded(n)) {
+            BlockState neighbour = level.getBlockState(n);
+            if (!neighbour.is(ModBlocks.POWER_CABLE.get())
+                    && !neighbour.is(ModBlocks.ACCUMULATOR.get())) {
+                IEnergyStorage sink = level.getCapability(
+                        Capabilities.EnergyStorage.BLOCK, n, d.getOpposite());
+                if (sink != null && sink.canReceive()) {
+                    found = sink;
+                }
+            }
+        }
+        sinkCache[i] = found;
+        return found;
     }
 
     /** 整片阵列的最强红石信号（成员各自的缓存值取最大）。 */
@@ -455,18 +520,8 @@ public class AccumulatorBlockEntity extends BlockEntity {
             if (left <= 0) {
                 break;
             }
-            BlockPos n = worldPosition.relative(d);
-            if (!level.isLoaded(n)) {
-                continue;
-            }
-            BlockState neighbour = level.getBlockState(n);
-            if (neighbour.is(ModBlocks.POWER_CABLE.get())
-                    || neighbour.is(ModBlocks.ACCUMULATOR.get())) {
-                continue;
-            }
-            IEnergyStorage sink = level.getCapability(
-                    Capabilities.EnergyStorage.BLOCK, n, null, null, d.getOpposite());
-            if (sink == null || !sink.canReceive()) {
+            IEnergyStorage sink = cachedSink(level, d);
+            if (sink == null) {
                 continue;
             }
             int room = sink.receiveEnergy(left, true);

@@ -7,6 +7,7 @@
     "create_photonics:photovoltaic_sail",
     "create_photonics:double_glass_photovoltaic_panel",
     "create_photonics:aa_battery",
-    "create_photonics:accumulator"
+    "create_photonics:accumulator",
+    "create_photonics:brass_frame"
   ]
 }

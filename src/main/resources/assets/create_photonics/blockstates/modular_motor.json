@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create_photonics:block/modular_motor_base"
+    },
+    "facing=east": {
+      "model": "create_photonics:block/modular_motor_base",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create_photonics:block/modular_motor_base",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create_photonics:block/modular_motor_base",
+      "y": 270
+    },
+    "facing=down": {
+      "model": "create_photonics:block/modular_motor_base",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "create_photonics:block/modular_motor_base",
+      "x": 270
+    }
+  }
+}

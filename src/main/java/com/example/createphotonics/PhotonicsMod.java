@@ -210,6 +210,11 @@ public class PhotonicsMod {
                     // 漏加过一次：方块和物品都注册好了、javac 也不报错，但创造模式物品栏里
                     // 就是找不到。`ModCreativeTabTest` 现在会遍历本模组所有已注册物品来守这条。
                     output.accept(ModBlocks.SMALL_MOTOR_ITEM.get());
+                    output.accept(ModBlocks.MODULAR_MOTOR_ITEM.get());
+                    output.accept(ModBlocks.MOTOR_POWER_UPGRADE_ITEM.get());
+                    output.accept(ModBlocks.MOTOR_CAPACITY_UPGRADE_ITEM.get());
+                    output.accept(ModBlocks.BRASS_FRAME_ITEM.get());
+                    output.accept(com.example.createphotonics.item.ModItems.MODULAR_MOTOR_INCOMPLETE.get());
                     output.accept(ModBlocks.POWER_CABLE_ITEM.get());
                     output.accept(ModBlocks.SOLAR_SAIL_ITEM.get());
                     output.accept(ModBlocks.SILICON_BLOCK_ITEM.get());
@@ -295,6 +300,11 @@ output.accept(ModBlocks.REFINED_SILICON_BLOCK_ITEM.get());
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
                 ModBlocks.SMALL_MOTOR_BE.get(),
+                (be, side) -> be.getEnergyStorage());
+        // 模块化电机：只进不出；整串能量池视图（任一段都注入控制器池）
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlocks.MODULAR_MOTOR_BE.get(),
                 (be, side) -> be.getEnergyStorage());
         // 动力线：六面都暴露"整条网络"的直通视图（自身不存电，getEnergyStored 恒 0）。
         // 这条登记也是"线能不能被电机抽到电"的唯一开关 —— 漏了同样是静默失效。

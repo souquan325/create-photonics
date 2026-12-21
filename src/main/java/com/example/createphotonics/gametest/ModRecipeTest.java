@@ -1,6 +1,8 @@
 package com.example.createphotonics.gametest;
 
 import com.simibubi.create.content.kinetics.crafter.MechanicalCraftingRecipe;
+import com.example.createphotonics.block.ModBlocks;
+import com.example.createphotonics.item.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -280,6 +282,119 @@ public class ModRecipeTest {
                     "双玻组件的硅片组应为精制光伏硅片组，第 " + (slot / 3) + " 行第 " + (slot % 3)
                             + " 列实际 " + firstItemId(dgIngredients.get(slot)));
         }
+        helper.succeed();
+    }
+
+    // ---------------------------------------------------------------- 0.6.5：电机 / 两个升级模块 / 黄铜框架
+
+    /**
+     * 0.6.5 配方（用户 2026-12-22 的 xls；已逐条确认）：
+     * <ul>
+     *   <li>黄铜框架：动力锯切黄铜块 → 1 黄铜框架 + 45 黄铜粒（两个固定产物，不是概率副产物）；</li>
+     *   <li>模块化电机：序列装配，铜线×6 → 煤炭块 → 传动杆 → 铁栅栏×2（10 步、loops=1，
+     *       过渡物品 = 未完成的模块化电机，结果池只要 1 个确定产物）；</li>
+     *   <li>容量升级模块 / 动力升级模块：工作台 3×3，摆位按表。</li>
+     * </ul>
+     */
+    @GameTest(template = "panelarena", skyAccess = true, batch = "recipe", timeoutTicks = 60)
+    public void motorRecipesMatch(GameTestHelper helper) {
+        // ① 黄铜框架（动力锯）
+        Recipe<?> frame = recipe(helper, id("brass_frame"));
+        helper.assertTrue(frame != null, "配方没被加载：brass_frame（JSON 语法或 type 写错会被静默丢弃）");
+        helper.assertTrue(frame instanceof com.simibubi.create.content.kinetics.saw.CuttingRecipe,
+                "黄铜框架应为动力锯（create:cutting）配方，实际 " + frame.getClass().getSimpleName());
+        var cutting = (com.simibubi.create.content.kinetics.saw.CuttingRecipe) frame;
+        helper.assertTrue(cutting.getIngredients().size() == 1
+                        && "create:brass_block".equals(firstItemId(cutting.getIngredients().get(0))),
+                "黄铜框架的原料应为黄铜块，实际 " + firstItemId(cutting.getIngredients().get(0)));
+        var cutOut = cutting.getRollableResults();
+        StringBuilder cutText = new StringBuilder();
+        int frameCount = 0;
+        int nuggetCount = 0;
+        for (var out : cutOut) {
+            String oid = BuiltInRegistries.ITEM.getKey(out.getStack().getItem()).toString();
+            cutText.append(oid).append(" x").append(out.getStack().getCount()).append("; ");
+            if (oid.equals("create_photonics:brass_frame") && out.getStack().getCount() == 1) {
+                frameCount++;
+            }
+            if (oid.equals("create:brass_nugget") && out.getStack().getCount() == 45) {
+                nuggetCount++;
+            }
+        }
+        helper.assertTrue(cutOut.size() == 2 && frameCount == 1 && nuggetCount == 1,
+                "黄铜框架应恰好产出 1 黄铜框架 + 45 黄铜粒（不要概率副产物），实际 " + cutText);
+
+        // ② 模块化电机（序列装配）
+        Recipe<?> motor = recipe(helper, id("modular_motor"));
+        helper.assertTrue(motor != null, "配方没被加载：modular_motor（JSON 语法或 type 写错会被静默丢弃）");
+        helper.assertTrue(motor instanceof com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe,
+                "模块化电机应为序列装配（create:sequenced_assembly），实际 " + motor.getClass().getSimpleName());
+        var asm = (com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe) motor;
+        helper.assertTrue(asm.getLoops() == 1, "loops 应为 1，实际 " + asm.getLoops());
+        helper.assertTrue(asm.resultPool.size() == 1,
+                "结果池只要 1 个确定产物（不要概率副产物），实际 " + asm.resultPool.size());
+        helper.assertTrue(asm.resultPool.get(0).getStack().is(ModBlocks.MODULAR_MOTOR_ITEM.get()),
+                "结果应为模块化电机，实际 " + asm.resultPool.get(0).getStack());
+        helper.assertTrue("create_photonics:brass_frame".equals(firstItemId(asm.getIngredient())),
+                "起始原料应为黄铜框架（用户 2026-12-22 更正：不是黄铜块），实际 " + firstItemId(asm.getIngredient()));
+        helper.assertTrue(asm.getTransitionalItem().is(ModItems.MODULAR_MOTOR_INCOMPLETE.get()),
+                "过渡物品应为未完成的模块化电机，实际 " + asm.getTransitionalItem());
+        var seq = asm.getSequence();
+        helper.assertTrue(seq.size() == 10,
+                "序列应为 10 步（铜线×6 + 煤炭块 + 传动杆 + 铁栅栏×2），实际 " + seq.size());
+        String[] expectedApplied = {
+                "<wire>", "<wire>", "<wire>", "<wire>", "<wire>", "<wire>",
+                "minecraft:coal_block", "create:shaft", "minecraft:iron_bars", "minecraft:iron_bars"};
+        for (int i = 0; i < seq.size(); i++) {
+            var step = seq.get(i).getRecipe();
+            var stepType = BuiltInRegistries.RECIPE_TYPE.getKey(step.getType());
+            helper.assertTrue("create:deploying".equals(String.valueOf(stepType)),
+                    "第 " + i + " 步应为机械手（create:deploying），实际 " + stepType);
+            helper.assertTrue(step.getIngredients().size() == 2,
+                    "第 " + i + " 步应为 2 个材料（过渡物品 + 施加物品），实际 " + step.getIngredients().size());
+            String applied = firstItemId(step.getIngredients().get(1));
+            if ("<wire>".equals(expectedApplied[i])) {
+                helper.assertTrue(applied.equals("create_photonics:copper_wire")
+                                || applied.equals("createaddition:copper_wire"),
+                        "第 " + i + " 步应施加铜线（标签 copper_wires），实际 " + applied);
+            } else {
+                helper.assertTrue(expectedApplied[i].equals(applied),
+                        "第 " + i + " 步应施加 " + expectedApplied[i] + "，实际 " + applied);
+            }
+        }
+
+        // ③ 容量升级模块：3×3，按表格原样（铜粒按整合包里唯一存在的 create:copper_nugget）
+        assertGrid(helper, "motor_capacity_upgrade",
+                "create_photonics:thin_battery_laminate", "create:copper_nugget", "create_photonics:thin_battery_laminate",
+                "minecraft:dried_kelp", "minecraft:blue_dye", "minecraft:dried_kelp",
+                "create_photonics:thin_battery_laminate", "minecraft:dried_kelp", "create_photonics:thin_battery_laminate");
+        Recipe<?> cap = recipe(helper, id("motor_capacity_upgrade"));
+        helper.assertTrue(cap.getResultItem(helper.getLevel().registryAccess())
+                        .is(ModBlocks.MOTOR_CAPACITY_UPGRADE_ITEM.get()),
+                "容量升级模块的产物不对：" + cap.getResultItem(helper.getLevel().registryAccess()));
+
+        // ④ 动力升级模块：3×3 十字（铜线四向 + 铁板居中）
+        Recipe<?> power = recipe(helper, id("motor_power_upgrade"));
+        helper.assertTrue(power != null, "配方没被加载：motor_power_upgrade");
+        helper.assertTrue(power instanceof ShapedRecipe, "动力升级模块应为有序合成");
+        var pIng = ((ShapedRecipe) power).getIngredients();
+        helper.assertTrue(pIng.size() == 9, "动力升级模块应为 3×3，实际 " + pIng.size());
+        for (int slot : new int[]{1, 3, 5, 7}) {
+            String wire = firstItemId(pIng.get(slot));
+            helper.assertTrue(wire.equals("create_photonics:copper_wire")
+                            || wire.equals("createaddition:copper_wire"),
+                    "动力升级模块第 " + (slot / 3) + " 行第 " + (slot % 3) + " 列应为铜线（标签 copper_wires），实际 " + wire);
+        }
+        for (int slot : new int[]{0, 2, 6, 8}) {
+            helper.assertTrue(pIng.get(slot).getItems().length == 0,
+                    "动力升级模块第 " + (slot / 3) + " 行第 " + (slot % 3) + " 列应为空格");
+        }
+        helper.assertTrue("create:iron_sheet".equals(firstItemId(pIng.get(4))),
+                "动力升级模块中心应为铁板，实际 " + firstItemId(pIng.get(4)));
+        helper.assertTrue(power.getResultItem(helper.getLevel().registryAccess())
+                        .is(ModBlocks.MOTOR_POWER_UPGRADE_ITEM.get()),
+                "动力升级模块的产物不对：" + power.getResultItem(helper.getLevel().registryAccess()));
+
         helper.succeed();
     }
 }

@@ -1,6 +1,7 @@
-﻿# Create: Photonics — CurseForge 发布文案（EN，0.6.1）
+# Create: Photonics — CurseForge 发布文案（EN，0.6.5）
 
-> 本文件是 0.6.1 上传到 CurseForge 的英文文案备份，下次发版可直接复用/修改。
+> 2026-12-22 上传到 CurseForge 的英文文案备份（0.6.5）。
+> 描述已更新：About 下删除 Event-driven 整段；补充模块化电机 / 升级模块 / 黄铜框架 / 配方；Highlights 补 0.6.2–0.6.5。
 
 ## Summary
 
@@ -11,16 +12,13 @@ Solar panels, curtain walls, batteries and motors for Create: turn sunlight into
 # Create: Photonics
 
 > **Turn sunlight into rotational force.**
-> An addon for Create · Minecraft 1.21.1 · NeoForge 21.1.x · Build 0.6.1
+> An addon for Create · Minecraft 1.21.1 · NeoForge 21.1.x · Build 0.6.5
 
 ## About
 
-**Create: Photonics** adds a complete solar power and energy conversion chain to Create: spread out photovoltaic panels, turn building facades into generating surfaces with glass curtain walls, store the energy, and convert FE into rotational stress with photonic motors.
+**Create: Photonics** adds a complete solar power and energy conversion chain to Create: spread out photovoltaic panels, turn building facades into generating surfaces with glass curtain walls, store the energy, and convert FE into rotational stress with photonic motors — including the new chainable **Modular Motor**.
 
-The mod is built around two principles:
-
-- **Every number is verifiable**: output = base power × sun × skylight × weather × occlusion × mounting × biome × altitude, and every factor can be tuned in the config.
-- **Event-driven, never a per-tick scan**: arrays are recomputed only when blocks are placed/removed or neighbors change, and cache/sync updates are throttled.
+**Every number is verifiable**: output = base power × sun × skylight × weather × occlusion × mounting × biome × altitude, and every factor can be tuned in the config.
 
 All content shows its full stats while holding **Shift** in the inventory or while wearing Create **Engineer's Goggles**.
 
@@ -87,9 +85,26 @@ ratio = visible cells / total sampled cells, rounded to 0.1 steps
 | Power Cable (experimental) | Transmits FE, up to 19,200 FE/t and 4,096 members per network. **This is not finished yet** and is experimental only |
 | YKK Motor | FE → rotational power generator, 256 RPM / 65,536 SU, 7.5 FE/RPM·t (19,200 FE buffer) |
 | Small Motor | Half the YKK spec: 256 RPM / 32,768 SU, 3.75 FE/RPM·t (9,600 FE buffer), supports 6-way rotation |
+| **Modular Motor** (new in 0.6.3) | **FE → rotational power, chainable motor**: a single block that can be placed in all 6 directions; same-axis neighbors form a chain of up to **21** motors. Base output **6,144 SU @ 256 RPM** (24 SU/RPM); the Power Upgrade Module adds **+2,048 SU** (8,192 SU @ 256 RPM, 32 SU/RPM). Base power draw **0.703125 FE/RPM·t** (min 3 → 180 FE/t @ 256 RPM); with the Power module **0.9375 FE/RPM·t** (min 4 → 240 FE/t @ 256 RPM). Buffer 5,000 FE + 1,000,000 FE per Capacity module. |
+| **Power Upgrade Module** | +2,048 SU @ 256 RPM (8,192 SU total); max 1 per motor |
+| **Capacity Upgrade Module** | +1,000,000 FE buffer per level, up to 2 levels (5,000 / 1,005,000 / 2,005,000 FE per motor) |
 
-- Motors support **fixed speed** and **free mode** (speed follows input power). Right-click once with Engineer's Goggles to open the speed panel.
-- Redstone can control speed or start/stop (signal 0 = stopped, 15 = full speed).
+**Modular Motor rules**
+
+- Each motor has **2 upgrade slots**: at most 1 Power module; Capacity modules stack (1 + 1 = 2 levels, filling both slots). Upgrades are per motor — chain output, consumption and buffer are summed across all motors, and the whole chain shares **one FE pool**.
+- Energy can be inserted into any motor in the chain; the chain stops when the shared pool runs empty. Input is limited only by the remaining buffer; the "supplied power" stat used by free mode is capped at 2 × the full-speed draw of the whole chain.
+- Fixed speed and free mode (speed follows input power) are selected on the 3-row panel (right-click with an empty hand); redstone uses the strongest signal in the chain.
+- Breaking one motor drops only that motor; its installed modules (and stored energy, if a Capacity module is installed) stay in the dropped item, and the rest of the chain splits, sharing the pool by buffer capacity.
+
+**Crafting the Modular Motor**
+
+1. **Brass Frame**: cut a Brass Block with a **Mechanical Saw** → 1 Brass Frame + 45 Brass Nuggets.
+2. **Modular Motor**: **Sequenced Assembly** starting from a Brass Frame — 6× Copper Wire → 1× Block of Coal → 1× Shaft → 2× Iron Bars. The transition item is the Incomplete Modular Motor (it uses the Brass Frame model).
+3. **Power Upgrade Module**: 3×3 crafting — 4 Copper Wires (cross) around 1 Iron Sheet.
+4. **Capacity Upgrade Module**: 3×3 crafting — 4 Ultra-Thin Battery Laminates (corners), 3 Dried Kelp (middle row left/right and bottom middle), 1 Copper Nugget (top middle), 1 Blue Dye (center).
+
+- All motors support **fixed speed** and **free mode** (speed follows input power). Right-click with an empty hand on the Modular Motor (or right-click once with Engineer's Goggles on YKK / Small Motors) to open the speed panel.
+- Redstone signal controls speed: 0 = full speed, 15 = stopped (inverse). The Modular Motor uses the strongest signal in its chain.
 
 ### 5. Fan Hats
 
@@ -107,6 +122,8 @@ ratio = visible cells / total sampled cells, rounded to 0.1 steps
 | High-Purity Silicon Block / Refined Wafer | Higher-tier material branch |
 | Battery Laminate / Ultra-Thin Battery Laminate | Intermediates for battery devices |
 | Copper Wire / Gold Wire | Crafting materials (automatically uses Create Crafts & Additions wires when installed) |
+| **Brass Frame** (new in 0.6.5) | Cut from a Brass Block with a Mechanical Saw (1 frame + 45 Brass Nuggets). Placeable in all 6 directions; hollow — you can fall through the middle when placed vertically. Starting item for the Modular Motor sequence |
+| Incomplete Modular Motor | Transition item of the Modular Motor sequenced assembly; uses the Brass Frame look |
 
 ## Power Formula
 
@@ -139,12 +156,16 @@ generation (FE/t) = round(base power × sun × skylight × weather × occlusion 
 | Curios API | Optional (head slot) |
 | Sable | Optional (in-structure sampling support) |
 
-Drop `create_photonics-0.6.1.jar` into `mods/`. No extra configuration is needed.
+Drop `create_photonics-0.6.5.jar` into `mods/`. No extra configuration is needed.
 
 ## Highlights
 
 - **0.6.0**: Glass curtain walls (colorless + 16 colors), sky-ratio occlusion factor, cross-color array connectivity, glass semantics, sky ratio and exact output on the Engineer's Goggles.
 - **0.6.1**: Fixed seamless panel side-placement frame rotation, aggregated sync storm and sky-sampling cost, energy sync display and fan hat rendering on armor stands; finalized glass curtain / 16-color numbers and text.
+- **0.6.2**: Server compatibility fixes — every client-only UI check is dist-guarded; dedicated server start verified.
+- **0.6.3**: **New Modular Motor** (chain up to 21, Power / Capacity upgrade modules, 3-row panel, chain-wide redstone, procedural start/loop sounds, drops keep the installed modules); compatibility with Axiom / Easy Building bulk placement (panel arrays refresh correctly after batch edits).
+- **0.6.4**: Performance & balance pass — solar panels no longer run a block-entity ticker (origin-scheduled 4-tick generation, less sync traffic, 200-tick solar sampling, night fast path); battery/motor per-tick neighbor lookups cached; Modular Motor rebalanced to 6,144 SU (24 SU/RPM) and +2,048 SU Power (180 / 240 FE/t) with a chain-wide input cap; fan hat unequip cleanup fast path.
+- **0.6.5**: Recipes for the Modular Motor and both upgrade modules; new placeable **Brass Frame** (hollow, 6-way, cut from a Brass Block) and the Incomplete Modular Motor transition item; the Modular Motor no longer says "no recipe yet".
 
 ## Compatibility & Notes
 
@@ -159,17 +180,21 @@ Drop `create_photonics-0.6.1.jar` into `mods/`. No extra configuration is needed
 MIT License.
 
 
-## Changelog 0.6.1
+## Changelog 0.6.5
 
-0.6.1
+﻿0.6.5 (includes everything since 0.6.1)
 
-- Fixed seamless panel frame rotation when placed on the side (blockstate conditions).
-- Fixed the aggregate-sync storm on large arrays: origin now broadcasts only when values cross thresholds.
-- Sky-ratio sampling: added a 4096-cell area budget with stride sampling and removed per-call allocations (shared columns, no boxing).
-- Fixed energy sync display (`currentRateExact` no longer stale when idle; fractional energy cleared on set/clear).
-- Fan hat now renders on armor stands.
-- Added drop tables for all 17 glass curtain wall variants; glass semantics verified.
-- Engineer's Goggles now show the sky ratio and one-decimal output for curtain walls.
-- Power Cable is marked experimental ("not finished yet") in its tooltip.
-- Removed leftover unused `electric_motor` resources from 0.1.x.
+New content
+- Added recipes for the Modular Motor and both upgrade modules:
+  - Modular Motor: Sequenced Assembly starting from a Brass Frame — 6x Copper Wire -> Block of Coal -> Shaft -> 2x Iron Bars.
+  - Power Upgrade Module: crafting table — 4 Copper Wires around an Iron Sheet.
+  - Capacity Upgrade Module: crafting table — 4 Ultra-Thin Battery Laminates in the corners, 3 Dried Kelp, 1 Copper Nugget (top middle), 1 Blue Dye (center).
+- Added Brass Frame: cut from a Brass Block with a Mechanical Saw (1 frame + 45 Brass Nuggets). Placeable in all 6 directions; hollow — you can fall through the middle when placed vertically.
+- Added Incomplete Modular Motor (sequenced assembly transition item; uses the Brass Frame look).
+- Modular Motor no longer shows "no recipe yet" in its tooltip.
+
+Changes since 0.6.1
+- 0.6.2: server compatibility fixes (client-only UI checks are dist-guarded; dedicated server start verified).
+- 0.6.3: new Modular Motor (chains up to 21 motors, 2 upgrade slots with Power / Capacity modules, 3-row speed panel, chain-wide redstone, start/loop sounds, dropped motor keeps installed modules); compatibility with Axiom / Easy Building bulk placement (panel arrays refresh after batch edits).
+- 0.6.4: performance and balance pass — panels no longer run a block-entity ticker (origin-scheduled 4-tick generation, less sync traffic, 200-tick solar sampling, night fast path); battery and motor per-tick neighbor lookups cached; Modular Motor values rebalanced to 6,144 SU base (24 SU/RPM), Power module +2,048 SU (8,192 SU total), 180 / 240 FE/t; input cap now scales with the whole chain; fan hat unequip cleanup fast path.
 

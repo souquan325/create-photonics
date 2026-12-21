@@ -16,8 +16,6 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -27,9 +25,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Comparator;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.WeakHashMap;
 
@@ -140,13 +141,8 @@ public class SolarPanelBlock extends BaseEntityBlock implements IWrenchable {
         return RenderShape.MODEL;
     }
 
-    @Override
-    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide()) {
-            return null;
-        }
-        return createTickerHelper(type, ModBlocks.SOLAR_PANEL_BE.get(), SolarPanelBlockEntity::serverTick);
-    }
+    // 0.6.4：不再注册 block entity ticker（逐 tick 写法被禁止）。发电结算改由"原点到期队列"驱动，
+    // 见文件末尾的 scheduleArrayTick / runDueArrayTicks（由 onLevelTick 里 O(1) 的到期检查消费）。
 
     // ---------------------------------------------------------------- 放置
 
@@ -412,6 +408,37 @@ public class SolarPanelBlock extends BaseEntityBlock implements IWrenchable {
         }
     }
 
+    // ---------------------------------------------------------------- 外部直写区块的补登记（Axiom 兼容）
+
+    /**
+     * 供 mixin 调用的兼容入口：<b>绕过 {@code Level#setBlock} 的直接区块写入</b>
+     * （典型：Axiom 的 {@code AxiomServerboundSetBlock#setWithoutUpdates}）不会触发 {@code onPlace} /
+     * {@code neighborChanged}，这里补登记一次刷新。
+     *
+     * <p>本方法不查世界（只入队），在高频批量写入里也安全；真正的重算由 tick 末尾的
+     * {@link #onLevelTick} 合并完成。
+     */
+    public static void onExternalPanelWrite(Level level, BlockPos pos) {
+        markDirty(level, pos);
+    }
+
+    /**
+     * 供 mixin 调用的兼容入口：外部直接删掉 / 替换掉幕墙（{@code onRemove} 没走），
+     * 补做 {@code onRemove} 的两件事 —— 清能量池（自身 + 相邻子阵列）与以邻位为刷新种子。
+     *
+     * <p>正常破坏路径里 {@code onRemove} 已经做过一遍，这里再跑一次是幂等的。
+     */
+    public static void onExternalPanelRemoval(Level level, BlockPos pos) {
+        if (level.isClientSide()) {
+            return;
+        }
+        if (level.getBlockEntity(pos) instanceof SolarPanelBlockEntity be) {
+            be.clearEnergy();
+        }
+        clearNeighbourPools(level, pos);
+        markNeighbours(level, pos);
+    }
+
     // ---------------------------------------------------------------- 延迟合并刷新
 
     /**
@@ -425,6 +452,86 @@ public class SolarPanelBlock extends BaseEntityBlock implements IWrenchable {
      * {@code !isClientSide()} 守着），因此不需要额外同步。
      */
     private static final Map<Level, Set<BlockPos>> PENDING = new WeakHashMap<>();
+
+    // ---------------------------------------------------------------- 到期队列（0.6.4）
+
+    /**
+     * 原点到期队列：0.6.4 起发电结算的<b>唯一</b>定时来源。
+     *
+     * <p>不是 ticker、也不是每 tick 轮询：每个阵列只在原点身上排一个"到期 tick"，
+     * {@link #onLevelTick} 每次只做一次 {@code peek} 比较（队列空时 Map 查找返回）；
+     * 到期才调用 {@code SolarPanelBlockEntity#onArrayDue} 做一趟结算。
+     * 与旧的 PENDING 刷新同一套的"登记 + tick 末尾合并"思路，只是多了 due 时间。
+     *
+     * <p>WeakHashMap 同 PENDING：Sable 子世界多也不会泄漏；ServerStopped 时 {@link #clearPending} 清空。
+     */
+    private static final Map<Level, Map<BlockPos, Long>> ARRAY_DUE = new WeakHashMap<>();
+    private static final Map<Level, PriorityQueue<ArrayDue>> ARRAY_DUE_QUEUE = new WeakHashMap<>();
+
+    /** 队列项（pos + 到期 tick）。同 pos 可能有多条（改期），以 ARRAY_DUE 里的当前值为准做校验。 */
+    private record ArrayDue(BlockPos pos, long due) {
+    }
+
+    /**
+     * 给某个原点位置排一次到期结算。
+     *
+     * <p>去重：同一位置已有"不晚于新时间"的到期项时保持原项不动（不重复排、也不推迟）；
+     * 只有新时间更早才会替换。由事件/加载/settle 后调用，失败无副作用。
+     */
+    public static void scheduleArrayTick(Level level, BlockPos masterPos, int delay) {
+        if (level == null || level.isClientSide()) {
+            return;
+        }
+        long due = level.getGameTime() + Math.max(1, delay);
+        Map<BlockPos, Long> dueMap = ARRAY_DUE.computeIfAbsent(level, k -> new HashMap<>());
+        BlockPos key = masterPos.immutable();
+        Long existing = dueMap.get(key);
+        if (existing != null && existing.longValue() <= due) {
+            return;   // 已有更早（或相同）的到期项
+        }
+        dueMap.put(key, due);
+        ARRAY_DUE_QUEUE.computeIfAbsent(level, k -> new PriorityQueue<>(Comparator.comparingLong(ArrayDue::due)))
+                .add(new ArrayDue(key, due));
+    }
+
+    /**
+     * 消费到期项。空队列 / 未到期时 O(1) 返回（只做 peek 比较），不查世界。
+     */
+    private static void runDueArrayTicks(ServerLevel level, long now) {
+        PriorityQueue<ArrayDue> queue = ARRAY_DUE_QUEUE.get(level);
+        if (queue == null || queue.isEmpty()) {
+            return;
+        }
+        ArrayDue head = queue.peek();
+        if (head == null || head.due > now) {
+            return;
+        }
+        Map<BlockPos, Long> dueMap = ARRAY_DUE.get(level);
+        while (true) {
+            ArrayDue item = queue.peek();
+            if (item == null || item.due > now) {
+                break;
+            }
+            queue.poll();
+            Long current = dueMap == null ? null : dueMap.get(item.pos);
+            if (current == null || current.longValue() != item.due) {
+                continue;   // 过期/被改期的旧队列项
+            }
+            dueMap.remove(item.pos);
+            if (!level.isLoaded(item.pos)) {
+                continue;   // 未加载：丢弃；区块加载时 setLevel→markDirty→applyMask 会重新排
+            }
+            if (level.getBlockEntity(item.pos) instanceof SolarPanelBlockEntity be) {
+                be.onArrayDue(level, now);
+            }
+        }
+        if (queue.isEmpty()) {
+            ARRAY_DUE_QUEUE.remove(level);
+            if (dueMap != null && dueMap.isEmpty()) {
+                ARRAY_DUE.remove(level);
+            }
+        }
+    }
 
     /** 每次 flush 最多处理多少个种子；单个种子的 BFS 覆盖整片连通区域，超出的顺延到下一 tick */
     private static final int MAX_SEEDS_PER_TICK = 32;
@@ -468,10 +575,11 @@ public class SolarPanelBlock extends BaseEntityBlock implements IWrenchable {
             return;
         }
         Set<BlockPos> pending = PENDING.get(level);
-        if (pending == null || pending.isEmpty()) {
-            return;
+        if (pending != null && !pending.isEmpty()) {
+            flushDirty(level, pending);
         }
-        flushDirty(level, pending);
+        // 到期队列：空队列时只做一次 peek；到期才做结算（不逐 tick 查世界/扫成员）
+        runDueArrayTicks(level, level.getGameTime());
     }
 
     private static void flushDirty(ServerLevel level, Set<BlockPos> pending) {
@@ -499,6 +607,8 @@ public class SolarPanelBlock extends BaseEntityBlock implements IWrenchable {
     /** 服务端停止时清空，避免静态容器跨存档残留 */
     public static void clearPending() {
         PENDING.clear();
+        ARRAY_DUE.clear();
+        ARRAY_DUE_QUEUE.clear();
         duringFlush = false;
     }
 
@@ -587,6 +697,16 @@ public class SolarPanelBlock extends BaseEntityBlock implements IWrenchable {
                 // neighborChanged + 形状更新，在大阵列上纯属浪费。
                 // 若日后发现有方块依赖面板形状，退回 UPDATE_ALL 即可，不影响其它逻辑。
                 level.setBlock(p, updated, Block.UPDATE_CLIENTS);
+            }
+        }
+        // 阵列形状/归属变了 → 给（新的）原点排期；超限阵列每个成员各自排（与旧的每块各自 tick 一致）
+        if (!level.isClientSide()) {
+            if (sub.oversized()) {
+                for (BlockPos p : sub.members()) {
+                    scheduleArrayTick(level, p, SolarPanelBlockEntity.UPDATE_INTERVAL);
+                }
+            } else {
+                scheduleArrayTick(level, sub.master(), SolarPanelBlockEntity.UPDATE_INTERVAL);
             }
         }
     }

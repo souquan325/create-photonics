@@ -39,6 +39,10 @@ public final class MotorSetup {
             BlockStressValues.CAPACITIES.register(
                     ModBlocks.SMALL_MOTOR.get(),
                     () -> (double) SmallMotorBlockEntity.STRESS_PER_RPM);
+            // 模块化电机：表里登记基础速率（24 SU/RPM）；实际容量由 BE 按串联段数/动力模块动态覆写
+            BlockStressValues.CAPACITIES.register(
+                    ModBlocks.MODULAR_MOTOR.get(),
+                    () -> (double) ModularMotorBlockEntity.BASE_STRESS_PER_RPM);
         });
     }
 }

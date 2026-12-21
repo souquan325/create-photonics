@@ -1,0 +1,178 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_photonics:brass_frame"
+  },
+  "transitional_item": {
+    "id": "create_photonics:modular_motor_incomplete"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "create_photonics:modular_motor",
+      "count": 1
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_photonics:modular_motor_incomplete"
+        },
+        {
+          "tag": "create_photonics:copper_wires"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_photonics:modular_motor_incomplete"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_photonics:modular_motor_incomplete"
+        },
+        {
+          "tag": "create_photonics:copper_wires"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_photonics:modular_motor_incomplete"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_photonics:modular_motor_incomplete"
+        },
+        {
+          "tag": "create_photonics:copper_wires"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_photonics:modular_motor_incomplete"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_photonics:modular_motor_incomplete"
+        },
+        {
+          "tag": "create_photonics:copper_wires"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_photonics:modular_motor_incomplete"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_photonics:modular_motor_incomplete"
+        },
+        {
+          "tag": "create_photonics:copper_wires"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_photonics:modular_motor_incomplete"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_photonics:modular_motor_incomplete"
+        },
+        {
+          "tag": "create_photonics:copper_wires"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_photonics:modular_motor_incomplete"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_photonics:modular_motor_incomplete"
+        },
+        {
+          "item": "minecraft:coal_block"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_photonics:modular_motor_incomplete"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_photonics:modular_motor_incomplete"
+        },
+        {
+          "item": "create:shaft"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_photonics:modular_motor_incomplete"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_photonics:modular_motor_incomplete"
+        },
+        {
+          "item": "minecraft:iron_bars"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_photonics:modular_motor_incomplete"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_photonics:modular_motor_incomplete"
+        },
+        {
+          "item": "minecraft:iron_bars"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_photonics:modular_motor_incomplete"
+        }
+      ]
+    }
+  ]
+}

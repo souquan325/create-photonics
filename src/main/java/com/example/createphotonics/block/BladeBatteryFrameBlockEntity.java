@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -61,6 +63,13 @@ public class BladeBatteryFrameBlockEntity extends BlockEntity {
     private static final int REDSTONE_RECHECK_TICKS = 20;
 
     private int redstoneTicker;
+
+    // ---- 相邻储能能力缓存（0.6.4）：每 tick 只做 6 次缓存比对，不再每 tick 查能力
+    private static final int SINK_RECHECK_TICKS = 200;
+    private final IEnergyStorage[] sinkCache = new IEnergyStorage[6];
+    private final BlockPos[] sinkPos = new BlockPos[6];
+    private final long[] sinkTick = new long[6];
+    private final boolean[] sinkKnown = new boolean[6];
 
     public BladeBatteryFrameBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlocks.BLADE_BATTERY_FRAME_BE.get(), pos, state);
@@ -182,6 +191,8 @@ public class BladeBatteryFrameBlockEntity extends BlockEntity {
 
     public void invalidateBank() {
         cachedBank = null;
+        // 邻居变了 → 六面储能能力缓存一并作废
+        Arrays.fill(sinkKnown, false);
     }
 
     /** 整片阵列视图：容量与电量累加，任何一块看到的都一样 */
@@ -347,28 +358,45 @@ public class BladeBatteryFrameBlockEntity extends BlockEntity {
         if (level.isClientSide()) {
             return;
         }
-        // 信号刷新：首次补读 + 低频兜底重读。
-        // 为什么需要兜底：红石变化不一定会给本块发 neighborChanged（信号源在区块边界、
-        // 红石线/中继器的间接影响等）。与 ReceiverBlockEntity#tick 的 20 tick 复核同一理由。
-        if (be.redstoneSignal == SIGNAL_UNKNOWN) {
-            be.refreshRedstone();
-        } else if (++be.redstoneTicker >= REDSTONE_RECHECK_TICKS) {
-            be.redstoneTicker = 0;
-            be.refreshRedstone();
-        }
-
-        // ==== 为什么"由首块编排"而不是"每块各推各的" ====
-        // ticker 注册在**每一块**框架上：
-        //   · 每块都按自己的信号推 → N 块阵列的总量就是 N × 上限；
-        //   · 只让首块从**自己的六面**推 → 贴在其它成员旁边的储能永远收不到电
-        //     （0.4.1 首版就是这个缺陷：阵列 > 1 时一点电都送不出去）。
-        // 正确做法：首块只负责**编排**（算一次信号与预算），推送覆盖**每个成员各自的六面**，
-        // 全部成员共享同一份预算 —— 既保证"任意成员旁边都能收到"，又保证总量不超过上限。
+        // 0.6.4：ticker 仍挂在每一块上（getTicker 只能按方块整体挂/不挂），但非首块在**最前面**直接返回：
+        // 不读红石、不查阵列、不碰能力。红石由首块统一刷新（20 tick 一次，包含所有成员）。
         List<BlockPos> bank = be.bank();
         if (bank.isEmpty() || !be.worldPosition.equals(bank.get(0))) {
             return;
         }
-        int signal = be.arrayRedstoneSignal(bank);
+        // 首块：一趟解析成员 BE（后续红石/能量/推送都复用这份引用，不再重复 getBlockEntity）
+        List<BladeBatteryFrameBlockEntity> members = new ArrayList<>(bank.size());
+        boolean unknownSignal = false;
+        for (BlockPos p : bank) {
+            BladeBatteryFrameBlockEntity member = p.equals(be.worldPosition) ? be : be.beAt(p);
+            if (member == null) {
+                continue;
+            }
+            members.add(member);
+            if (member.redstoneSignal == SIGNAL_UNKNOWN) {
+                unknownSignal = true;
+            }
+        }
+        if (members.isEmpty()) {
+            return;
+        }
+        if (be.redstoneTicker >= REDSTONE_RECHECK_TICKS) {
+            be.redstoneTicker = 0;
+            unknownSignal = true;
+        } else {
+            be.redstoneTicker++;
+        }
+        if (unknownSignal) {
+            for (BladeBatteryFrameBlockEntity member : members) {
+                member.refreshRedstone();
+            }
+        }
+        int signal = 0;
+        int available = 0;
+        for (BladeBatteryFrameBlockEntity member : members) {
+            signal = Math.max(signal, Math.max(0, member.redstoneSignal));
+            available += member.energy;
+        }
         if (signal <= 0) {
             return;
         }
@@ -376,19 +404,47 @@ public class BladeBatteryFrameBlockEntity extends BlockEntity {
         if (budget <= 0) {
             return;
         }
-        int available = be.arrayTotals().energy();
-        for (BlockPos p : bank) {
+        for (BladeBatteryFrameBlockEntity member : members) {
             if (budget <= 0 || available <= 0) {
                 return;
-            }
-            BladeBatteryFrameBlockEntity member = p.equals(be.worldPosition) ? be : be.beAt(p);
-            if (member == null) {
-                continue;
             }
             int moved = member.pushFromOwnFaces(level, Math.min(budget, available));
             budget -= moved;
             available -= moved;
         }
+    }
+
+    /**
+     * 取某个方向相邻方块的 FE 能力，带缓存（0.6.4，与光伏/电瓶同款）：
+     * 命中缓存时只比较 tick + 校验区块加载；查不到/不能收电的结果也缓存。
+     * 邻居变化由方块 {@code neighborChanged} → {@link #invalidateBank()} 立即作废。
+     */
+    private IEnergyStorage cachedSink(Level level, Direction d) {
+        int i = d.ordinal();
+        long now = level.getGameTime();
+        BlockPos cached = sinkPos[i];
+        if (sinkKnown[i] && now - sinkTick[i] < SINK_RECHECK_TICKS) {
+            IEnergyStorage storage = sinkCache[i];
+            return storage != null && !level.isLoaded(cached) ? null : storage;
+        }
+        BlockPos n = worldPosition.relative(d);
+        sinkPos[i] = n.immutable();
+        sinkKnown[i] = true;
+        sinkTick[i] = now;
+        IEnergyStorage found = null;
+        if (level.isLoaded(n)) {
+            BlockState neighbour = level.getBlockState(n);
+            if (!neighbour.is(ModBlocks.POWER_CABLE.get())
+                    && !neighbour.is(ModBlocks.BLADE_BATTERY_FRAME.get())) {
+                IEnergyStorage sink = level.getCapability(
+                        Capabilities.EnergyStorage.BLOCK, n, d.getOpposite());
+                if (sink != null && sink.canReceive()) {
+                    found = sink;
+                }
+            }
+        }
+        sinkCache[i] = found;
+        return found;
     }
 
     /** 整片阵列的最强红石信号（成员各自的缓存值取最大）。 */
@@ -424,18 +480,8 @@ public class BladeBatteryFrameBlockEntity extends BlockEntity {
             if (left <= 0) {
                 break;
             }
-            BlockPos n = worldPosition.relative(d);
-            if (!level.isLoaded(n)) {
-                continue;
-            }
-            BlockState neighbour = level.getBlockState(n);
-            if (neighbour.is(ModBlocks.POWER_CABLE.get())
-                    || neighbour.is(ModBlocks.BLADE_BATTERY_FRAME.get())) {
-                continue;
-            }
-            IEnergyStorage sink = level.getCapability(
-                    Capabilities.EnergyStorage.BLOCK, n, null, null, d.getOpposite());
-            if (sink == null || !sink.canReceive()) {
+            IEnergyStorage sink = cachedSink(level, d);
+            if (sink == null) {
                 continue;
             }
             // 一次模拟拿上限：避免"先问 room 再传 amount"两次进入对方实现

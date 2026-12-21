@@ -12,6 +12,8 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
@@ -19,6 +21,9 @@ import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
 
 /**
  * 风扇鸭舌帽：换电池的两条配方 + 状态组件 + 效果注册。
@@ -315,6 +320,50 @@ public class FanHatTest {
                 "光伏板应恰好 2 个面（2×20 float），实际 " + com.example.createphotonics.client.SolarFanHatGeometry.HAT_TEX1.length);
         helper.assertTrue(com.example.createphotonics.client.SolarFanHatGeometry.FAN_TEX1.length == 0,
                 "扇叶不该用第二张贴图");
+        helper.succeed();
+    }
+
+    // ---------------------------------------------------------------- 没戴时的收尾 / 早退（0.6.4）
+
+    /**
+     * 物品栏里没戴的帽子每 tick 都会走 inventoryTick 的"没戴 → onUnequipped"分支；
+     * 0.6.4 给 onUnequipped 加了早退（无效果 + 无冷气进度时直接返回）。
+     * 这里守住两件事：
+     * <ul>
+     *   <li>早退不能把该清的东西漏掉（冷气进度、COOL/CHILL 效果）；</li>
+     *   <li>清过一次后再调多少次都幂等（无效果时早退，不再动状态；帽子的电池/电量保持不变）。</li>
+     * </ul>
+     */
+    @GameTest(template = "panelarena", skyAccess = true, batch = "fanhat", timeoutTicks = 60)
+    public void unequippedEarlyOutStillCleansAndIsIdempotent(GameTestHelper helper) {
+        ServerPlayer player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(
+                UUID.nameUUIDFromBytes("fanhat/unequip".getBytes()), "fanhat_unequip"));
+
+        // ① 有冷气进度 + COOL/CHILL 效果 → 必须都清掉；带电池的电量保留
+        ItemStack hat = new ItemStack(ModItems.FAN_HAT.get());
+        FanHatState.set(hat, new FanHatState(true, 1234, 7));
+        player.addEffect(new MobEffectInstance(ModEffects.COOL, 200));
+        player.addEffect(new MobEffectInstance(ModEffects.CHILL, 200));
+        FanHatItem.onUnequipped(hat, player);
+        helper.assertTrue(!player.hasEffect(ModEffects.COOL) && !player.hasEffect(ModEffects.CHILL),
+                "onUnequipped 应撤掉 COOL/CHILL 两个效果");
+        helper.assertTrue(FanHatState.of(hat).coldTicks() == 0,
+                "冷气进度应清零，实际 " + FanHatState.of(hat).coldTicks());
+        helper.assertTrue(FanHatState.of(hat).energy() == 1234 && FanHatState.of(hat).hasBattery(),
+                "收尾不应动电池/电量，实际 " + FanHatState.of(hat));
+
+        // ② 再调两次（= 后续每 tick 的对物品栏帽子的调用）→ 幂等，早退不改状态
+        FanHatItem.onUnequipped(hat, player);
+        FanHatItem.onUnequipped(hat, player);
+        helper.assertTrue(FanHatState.of(hat).coldTicks() == 0 && FanHatState.of(hat).energy() == 1234,
+                "重复调用应保持幂等，实际 " + FanHatState.of(hat));
+
+        // ③ 帽子本身没有状态（EMPTY），但玩家身上还有残留效果 → 早退不能跳过清除
+        ItemStack bareHat = new ItemStack(ModItems.FAN_HAT.get());
+        player.addEffect(new MobEffectInstance(ModEffects.COOL, 200));
+        FanHatItem.onUnequipped(bareHat, player);
+        helper.assertTrue(!player.hasEffect(ModEffects.COOL),
+                "无状态帽子 + 残留 COOL 效果时也必须清除（早退只在'无效果且无冷气'时成立）");
         helper.succeed();
     }
 }

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LCL",
+    "KBK",
+    "LKL"
+  ],
+  "key": {
+    "L": {
+      "item": "create_photonics:thin_battery_laminate"
+    },
+    "C": {
+      "item": "create:copper_nugget"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "B": {
+      "item": "minecraft:blue_dye"
+    }
+  },
+  "result": {
+    "id": "create_photonics:motor_capacity_upgrade",
+    "count": 1
+  }
+}

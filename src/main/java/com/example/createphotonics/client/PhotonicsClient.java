@@ -35,5 +35,8 @@ public final class PhotonicsClient {
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> SmallMotorSound.clear());
         NeoForge.EVENT_BUS.addListener(
                 (ClientPlayerNetworkEvent.LoggingOut event) -> SmallMotorSound.clear());
+        NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> ModularMotorSound.clear());
+        NeoForge.EVENT_BUS.addListener(
+                (ClientPlayerNetworkEvent.LoggingOut event) -> ModularMotorSound.clear());
     }
 }

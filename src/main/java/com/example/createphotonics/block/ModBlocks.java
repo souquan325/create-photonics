@@ -274,6 +274,21 @@ public final class ModBlocks {
                     .noOcclusion()));
 
     /**
+     * 模块化电机（0.6.3）：单格、水平四向、两端出轴、2 个升级槽、可串联（最长 21 段）。
+     *
+     * <p>主体与升级叠层是 vanilla JSON（{@code tools/export_modular_motor.py}，
+     * 素材 {@code D:\模型\模块化电机\模块化电机.bbmodel}）；传动杆与叠层由
+     * {@code ModularMotorRenderer} 画。数值/规则见 {@code ModularMotorBlockEntity}。
+     */
+    public static final DeferredBlock<Block> MODULAR_MOTOR = PhotonicsMod.BLOCKS.register(
+            "modular_motor",
+            () -> new ModularMotorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()));
+
+    /**
      * 动力线：1 格、六向自动连接、FE 直通（整条网上限 19200 FE/t）。
      *
      * <p>模型走**普通方块模型**：一个 5..11 的核心立方 + 最多六条 5,5,0→11,11,5 的臂，
@@ -466,6 +481,37 @@ public static final DeferredItem<BlockItem> GLASS_CURTAIN_WALL_ITEM = PhotonicsM
             // 按住 Shift 展开说明（与 YKK 同一套排版，见 MotorBlockItem）
             () -> new SmallMotorBlockItem(SMALL_MOTOR.get(), new Item.Properties()));
 
+    public static final DeferredItem<BlockItem> MODULAR_MOTOR_ITEM = PhotonicsMod.ITEMS.register(
+            "modular_motor",
+            // 物品栏里显示两个槽位的安装状态 + 有容量升级时的电量（见 ModularMotorBlockItem）
+            () -> new ModularMotorBlockItem(MODULAR_MOTOR.get(), new Item.Properties()));
+
+    public static final DeferredItem<Item> MOTOR_POWER_UPGRADE_ITEM = PhotonicsMod.ITEMS.register(
+            "motor_power_upgrade",
+            () -> new MotorUpgradeItem(ModularMotorUpgrade.POWER, new Item.Properties()));
+
+    public static final DeferredItem<Item> MOTOR_CAPACITY_UPGRADE_ITEM = PhotonicsMod.ITEMS.register(
+            "motor_capacity_upgrade",
+            () -> new MotorUpgradeItem(ModularMotorUpgrade.CAPACITY, new Item.Properties()));
+
+    /**
+     * 黄铜框架（0.6.5）：黄铜块经动力锯切出来的框架，允许放置（六向，含上下）。
+     * 模型 = 模块化电机 bbmodel 里「机壳」的<b>外框 8 个元素</b>（中心纯色块去掉；tools/export_modular_motor.py 生成）；
+     * 中空：碰撞盒 = 8 个框条本体，竖放可从中间掉下去（见 {@link BrassFrameBlock}）。
+     */
+    public static final DeferredBlock<Block> BRASS_FRAME = PhotonicsMod.BLOCKS.register(
+            "brass_frame",
+            () -> new BrassFrameBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()          // 中空框架，不是完整方块；不能让邻居以为它挡光/挡面
+                    .requiresCorrectToolForDrops()));
+
+    public static final DeferredItem<BlockItem> BRASS_FRAME_ITEM = PhotonicsMod.ITEMS.register(
+            "brass_frame",
+            () -> new BlockItem(BRASS_FRAME.get(), new Item.Properties()));
+
     public static final DeferredItem<BlockItem> POWER_CABLE_ITEM = PhotonicsMod.ITEMS.register(
             "power_cable",
             // 悬停常驻一行"试验品"备注（见 PowerCableItem）
@@ -515,6 +561,12 @@ public static final DeferredItem<BlockItem> GLASS_CURTAIN_WALL_ITEM = PhotonicsM
             PhotonicsMod.BLOCK_ENTITIES.register("small_motor",
                     () -> BlockEntityType.Builder
                             .of(SmallMotorBlockEntity::new, SMALL_MOTOR.get())
+                            .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ModularMotorBlockEntity>> MODULAR_MOTOR_BE =
+            PhotonicsMod.BLOCK_ENTITIES.register("modular_motor",
+                    () -> BlockEntityType.Builder
+                            .of(ModularMotorBlockEntity::new, MODULAR_MOTOR.get())
                             .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerCableBlockEntity>> POWER_CABLE_BE =

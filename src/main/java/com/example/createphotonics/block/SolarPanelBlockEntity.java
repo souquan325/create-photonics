@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.LightLayer;
@@ -60,10 +61,17 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
     private static final int FLOW_WINDOW = 5;
     /** 无变化时的同步检查间隔（以 UPDATE_INTERVAL 计）；命中后还要过一次能量阈值才真的发包 */
     private static final int IDLE_SYNC_TICKS = 5;
+    /** 原点向客户端发同步包的最小间隔（tick）：goggle 数字 ~2 次/秒更新即可 */
+    private static final int SYNC_MIN_TICKS = 10;
     /** 相邻储能的能力缓存复核周期（tick）：期间完全走缓存，不做 capability 查询与模拟 */
     private static final int SINK_RECHECK_TICKS = 200;
-    /** 天空光采样周期（tick）：getBrightness 走光照引擎，4 → 20 */
-    private static final int SKY_SAMPLE_TICKS = 20;
+    /**
+     * 天空光采样周期（tick，0.6.4 用户同意由 20 放宽到 200）。
+     *
+     * <p>近处屋顶/遮挡变化由 {@code neighborChanged} 立即失效缓存；这里只兜"更高处/远处"的
+     * 低频变化，200 tick（10 秒）足够。遮挡（{@code occlusionAt}）仍是 20 tick。
+     */
+    private static final int SKY_SAMPLE_TICKS = 200;
     /** 群系采样周期（tick）：registry 查询最贵，且群系在方块存在期间几乎不变 */
     private static final int BIOME_SAMPLE_TICKS = 100;
     /**
@@ -135,8 +143,6 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
     private static final org.slf4j.Logger LOGGER = org.slf4j.LoggerFactory.getLogger("create_photonics/panel");
     /** 0 = 地面面板已记录，1 = 结构面板已记录（各打一次，便于对照） */
     private static final boolean[] loggedSample = new boolean[2];
-    private int tickCounter;
-
     // ---- 同步：只在数值真的变化时发包
     private int syncIdle;
     private int lastSyncedRate = Integer.MIN_VALUE;
@@ -149,6 +155,16 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
      * 若规模变了而 rate/status/energy 没变，客户端 tooltip 会一直显示旧的成员数。
      */
     private int lastSyncedArraySize = -1;
+    /** 阵列原点（同步给客户端；goggle 在成员上读原点 BE 的同步字段） */
+    @org.jetbrains.annotations.Nullable
+    private BlockPos originPos;
+    /** 上次同步给客户端的：原点 / 阵列宽深（成员只在形状或原点变化时发包） */
+    @org.jetbrains.annotations.Nullable
+    private BlockPos lastSyncedOrigin;
+    private int lastSyncedArrayW = -1;
+    private int lastSyncedArrayD = -1;
+    /** 原点上次向客户端发包的 gameTime（同步节流） */
+    private long lastBlockUpdateTick = Long.MIN_VALUE;
 
     // ---- 标脏：只在数值真的变化时 setChanged，避免区块永久 unsaved、存档反复重写
     private int lastMarkedRate = Integer.MIN_VALUE;
@@ -645,6 +661,26 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
                 }
             }
         }
+
+        // 0.6.4：阵列归属有变化（加载 / 心跳发现新成员）时兜底排期，让到期队列接管原点
+        scheduleArrayIfServer(cachedSub);
+    }
+
+    /**
+     * 把当前 sub 的原点（超限时是每个成员）排进到期队列。
+     * 空/重复排期由 {@link SolarPanelBlock#scheduleArrayTick} 去重（已有更早的到期时间就不动）。
+     */
+    private void scheduleArrayIfServer(SubArray sub) {
+        if (level == null || level.isClientSide()) {
+            return;
+        }
+        if (sub.oversized()) {
+            for (BlockPos p : sub.members()) {
+                SolarPanelBlock.scheduleArrayTick(level, p, UPDATE_INTERVAL);
+            }
+        } else {
+            SolarPanelBlock.scheduleArrayTick(level, sub.master(), UPDATE_INTERVAL);
+        }
     }
 
     /**
@@ -690,31 +726,202 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
 
     // ---------------------------------------------------------------- 逻辑
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, SolarPanelBlockEntity be) {
-        // ticker 只注册在服务端（SolarPanelBlock#getTicker），这里再守一次，避免逻辑意外落到客户端
-        if (level.isClientSide()) {
+    /**
+     * 到期结算入口（0.6.4：面板不再有 block entity ticker）。
+     *
+     * <p>只有<b>阵列原点</b>会被 {@link SolarPanelBlock#scheduleArrayTick} 排期；到期时由
+     * {@code LevelTickEvent.Post} 的到期队列调用这里（空队列时队列检查是 O(1)）。
+     * 无世界轮询：成员发电/采样全部在这一趟里由原点统一做（采样本身仍按各自的 TTL 缓存）。
+     */
+    public void onArrayDue(ServerLevel level, long now) {
+        if (isRemoved() || level.isClientSide() || !level.isLoaded(worldPosition)) {
             return;
         }
-        if (++be.tickCounter < UPDATE_INTERVAL) {
+        if (!(getBlockState().getBlock() instanceof SolarPanelBlock)) {
             return;
         }
-        be.tickCounter = 0;
+        SubArray sub = subArray();
+        if (!sub.oversized() && !sub.master().equals(worldPosition)) {
+            // 拆/合/加载顺序导致真实原点换了：把到期任务转交给真正的原点
+            SolarPanelBlock.scheduleArrayTick(level, sub.master(), UPDATE_INTERVAL);
+            return;
+        }
+        runArrayCycle(level);
+        SolarPanelBlock.scheduleArrayTick(level, worldPosition, UPDATE_INTERVAL);
+    }
+
+    /**
+     * 原点一趟结算（每 4 tick 一次）：流量窗口 → 全员 rate/池 → 聚合字段 → 同步 → 推送。
+     *
+     * <p>语义保持与旧 {@code serverTick} 一致（4 tick 周期、逐块取整、幕墙小数累积、推面预算）。
+     * 旧实现是"每块各自 tick 一次、原点另外聚合"；现在由原点统一做，成员不再被 tick。
+     */
+    private void runArrayCycle(ServerLevel level) {
+        SubArray sub = subArray();
+        SolarPanelType type = type();
+        BlockState state = getBlockState();
 
         // 流量窗口与结算同频：FLOW_WINDOW × UPDATE_INTERVAL = 20 tick
-        if (++be.flowWindowPushes >= FLOW_WINDOW) {
-            be.flowWindowPushes = 0;
-            be.flowRate = be.movedInWindow / (FLOW_WINDOW * UPDATE_INTERVAL);
-            be.movedInWindow = 0;
-            if (be.flowRate != be.lastSyncedFlow) {
-                be.lastSyncedFlow = be.flowRate;
-                level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+        if (++flowWindowPushes >= FLOW_WINDOW) {
+            flowWindowPushes = 0;
+            flowRate = movedInWindow / (FLOW_WINDOW * UPDATE_INTERVAL);
+            movedInWindow = 0;
+            if (flowRate != lastSyncedFlow) {
+                lastSyncedFlow = flowRate;
+                level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
             }
         }
 
-        be.updateGeneration(level, pos);
-        be.syncIfNeeded(level, pos, state);
-        // 本段本身已经每 UPDATE_INTERVAL tick 执行一次，直接推送即可（预算已按同一间隔折算）
-        be.pushToAdjacent();
+        long now = level.getGameTime();
+
+        if (sub.oversized()) {
+            // 超限：停发；每个成员各自到期一次（与旧的每块各自 tick 的语义一致，但不需要再做任何采样/聚合循环）
+            markOversized();
+            syncArraySize = sub.size();
+            syncArrayW = sub.width();
+            syncArrayD = sub.depth();
+            syncPoolCap = type.bufferCapacity();
+            syncIsMaster = sub.master().equals(worldPosition);
+            originPos = sub.master();
+            syncTotalRate = 0;
+            syncTotalRateExact = 0.0F;
+            syncAggStatus = Status.NIGHT;
+            syncPoolEnergy = 0;
+            syncIfNeeded(level, worldPosition, state);
+            return;
+        }
+
+        // 幕墙阵列级天空占比：只在原点算，按 SKY_RATIO_TICKS 缓存（0.6.4 放宽到 200 tick）；
+        // 夜里不采（太阳为 0 时 rate 必为 0，采了也用不上）——下一个白天周期再补采
+        if (type == SolarPanelType.GLASS_CURTAIN && sunFactor(level.getDayTime()) > 0.0F
+                && (skyRatioTick == Long.MIN_VALUE || now < skyRatioTick
+                    || now - skyRatioTick >= SKY_RATIO_TICKS)) {
+            syncOcclusion = skyRatio(level, sub.members());
+            skyRatioTick = now;
+        }
+
+        int total = 0;
+        float totalExact = 0.0F;
+        boolean anyBlocked = false;
+        boolean anyRunning = false;
+        int gainSum = 0;
+        float curtainExactSum = 0.0F;
+        List<SolarPanelBlockEntity> members = new ArrayList<>(sub.members().size());
+        for (BlockPos p : sub.members()) {
+            if (!level.isLoaded(p)) {
+                continue;   // 与 scan 同一守卫：不查未加载区块
+            }
+            if (!(level.getBlockEntity(p) instanceof SolarPanelBlockEntity other)) {
+                continue;
+            }
+            members.add(other);
+            // 成员不再自己 tick/BFS：阵列归属与阵列级遮挡系数由原点统一写
+            other.adoptSubArray(sub, now);
+            if (type == SolarPanelType.GLASS_CURTAIN) {
+                other.syncOcclusion = syncOcclusion;
+            }
+            other.refreshRate(level);
+            total += other.currentRate;
+            totalExact += other.currentRateExact;
+            if (other.status == Status.BLOCKED) {
+                anyBlocked = true;
+            } else if (other.status == Status.RUNNING) {
+                anyRunning = true;
+            }
+            if (type == SolarPanelType.GLASS_CURTAIN) {
+                if (other.currentRateExact > 0.0F) {
+                    curtainExactSum += other.currentRateExact * UPDATE_INTERVAL;
+                }
+            } else if (other.currentRate > 0) {
+                gainSum += other.currentRate * UPDATE_INTERVAL;
+            }
+            other.syncArraySize = sub.size();
+            other.syncArrayW = sub.width();
+            other.syncArrayD = sub.depth();
+            other.syncPoolCap = type.bufferCapacity();
+            other.syncIsMaster = p.equals(worldPosition);
+            other.originPos = worldPosition;
+        }
+
+        // 统一写池（只有原点持池）
+        int gain;
+        if (type == SolarPanelType.GLASS_CURTAIN) {
+            if (curtainExactSum > 0.0F) {
+                energyFraction += curtainExactSum;
+                gain = (int) energyFraction;
+                energyFraction -= gain;
+            } else {
+                gain = 0;
+            }
+        } else {
+            gain = gainSum;
+        }
+        if (gain > 0) {
+            int cap = type.bufferCapacity();
+            int next = (int) Math.min((long) cap, (long) energy + (long) gain);
+            if (next != energy) {
+                energy = next;
+                setChanged();   // 电量是真状态，必须落盘；满池后不再标脏
+            }
+            if (energy >= cap) {
+                energyFraction = 0.0F;   // 满池后不再攒小数
+            }
+        }
+
+        // 聚合状态：任一被挡 → BLOCKED；否则任一在发 → RUNNING；否则 NIGHT（与旧版逐条一致）
+        Status agg = anyBlocked ? Status.BLOCKED
+                : (anyRunning ? Status.RUNNING : Status.NIGHT);
+        int pool = energy;
+        boolean dirty = agg != lastBroadcastAgg
+                || total != lastBroadcastTotal
+                || Math.abs(totalExact - lastBroadcastExact) >= 0.1F
+                || sub.size() != lastBroadcastSize
+                || (type == SolarPanelType.GLASS_CURTAIN
+                    && Math.abs(syncOcclusion - lastBroadcastOcclusion) >= 0.05F)
+                || Math.abs(pool - lastBroadcastPool) >= poolSyncStep(total, this);
+        if (dirty) {
+            lastBroadcastAgg = agg;
+            lastBroadcastTotal = total;
+            lastBroadcastExact = totalExact;
+            lastBroadcastSize = sub.size();
+            lastBroadcastOcclusion = syncOcclusion;
+            lastBroadcastPool = pool;
+            for (SolarPanelBlockEntity other : members) {
+                other.syncTotalRate = total;
+                other.syncTotalRateExact = totalExact;
+                other.syncAggStatus = agg;
+                other.syncPoolEnergy = pool;
+                if (type == SolarPanelType.GLASS_CURTAIN) {
+                    other.syncOcclusion = syncOcclusion;
+                }
+                other.aggregateDirty = true;
+            }
+        }
+
+        // 同步：原点按阈值节流发包；成员只在形状/原点变化时发包（显示数据由客户端读原点 BE）
+        syncIfNeeded(level, worldPosition, state);
+        for (SolarPanelBlockEntity other : members) {
+            if (other != this) {
+                other.syncMemberIfNeeded(level);
+            }
+        }
+
+        // 推送：只推给缓存里能收电的非面板面（内部面不再浪费模拟/接收调用）
+        for (SolarPanelBlockEntity other : members) {
+            other.pushToAdjacent(level, this);
+        }
+    }
+
+    /** 整片超限（OVERSIZED）：停发；与旧版一样只在 rate/status 真的变化时标脏。 */
+    private void markOversized() {
+        currentRate = 0;
+        currentRateExact = 0.0F;
+        if (lastMarkedRate != 0 || lastMarkedStatus != Status.OVERSIZED) {
+            lastMarkedRate = 0;
+            lastMarkedStatus = Status.OVERSIZED;
+            status = Status.OVERSIZED;
+            setChanged();
+        }
     }
 
     /**
@@ -742,6 +949,10 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
      * 期间不再做 capability 查询；方块变化由 `SolarPanelBlock#neighborChanged` 主动失效。
      * 缓存命中时仍校验目标区块是否加载 —— 区块卸载不会触发 neighborChanged，
      * 若不校验就可能调用到已卸载区块里的方块实体（那正是「卡在 Saving worlds」的成因）。
+     *
+     * <p>0.6.4：**相邻的同类面板直接当作没有 sink**（它们的 {@code receiveEnergy} 恒 0，
+     * 大阵列里 4~5N 个内部面之前每周期都在做一次无用的模拟调用）；
+     * 不能收电的方块也提前剔除（{@code canReceive()} 在缓存期只问一次）。
      */
     private IEnergyStorage cachedSink(Direction d) {
         int i = d.ordinal();
@@ -753,9 +964,18 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
         }
         BlockPos target = worldPosition.relative(d);
         sinkPos[i] = target.immutable();
-        sinkCache[i] = level.isLoaded(target)
-                ? level.getCapability(Capabilities.EnergyStorage.BLOCK, target, d.getOpposite())
-                : null;
+        IEnergyStorage found = null;
+        if (level.isLoaded(target)) {
+            BlockState neighbour = level.getBlockState(target);
+            if (!(neighbour.getBlock() instanceof SolarPanelBlock)) {
+                IEnergyStorage cap = level.getCapability(
+                        Capabilities.EnergyStorage.BLOCK, target, d.getOpposite());
+                if (cap != null && cap.canReceive()) {
+                    found = cap;
+                }
+            }
+        }
+        sinkCache[i] = found;
         sinkKnown[i] = true;
         sinkTick[i] = now;
         return sinkCache[i];
@@ -782,17 +1002,16 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
      * 六个贴合面共享同一份额度 {@code budgetLeft}（跨面递减），
      * 所以一圈下来总输出不会超过「本周期理论最大产出 × 1.1」，不会出现 6 面同时抽干池子。
      */
-    private void pushToAdjacent() {
+    private void pushToAdjacent(Level level, SolarPanelBlockEntity pool) {
         if (level == null || level.isClientSide() || !PhotonicsConfig.ADJACENT_OUTPUT.get()) {
             return;
         }
-        SolarPanelBlockEntity m = master();
-        if (m.energy <= 0) {
+        if (pool.energy <= 0) {
             return;   // 空池不探测：这就是「阈值」，不需要额外的魔法数字
         }
         int budgetLeft = adjacentBudget();
         for (Direction d : Direction.values()) {
-            if (budgetLeft <= 0 || m.energy <= 0) {
+            if (budgetLeft <= 0 || pool.energy <= 0) {
                 break;
             }
             IEnergyStorage sink = cachedSink(d);
@@ -800,73 +1019,69 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
                 continue;
             }
             // 一次模拟拿上限，避免「先问 room 再传 amount」两次进入对方实现
-            int room = sink.receiveEnergy(Math.min(budgetLeft, m.energy), true);
+            int room = sink.receiveEnergy(Math.min(budgetLeft, pool.energy), true);
             if (room <= 0) {
                 continue;   // 满了，或对方是只出不进的方块（例如另一块光伏板）
             }
             int accepted = sink.receiveEnergy(room, false);
             if (accepted > 0) {
-                m.energy -= accepted;
-                m.movedInWindow += accepted;
-                m.setChanged();
+                pool.energy -= accepted;
+                pool.movedInWindow += accepted;
+                pool.setChanged();
                 budgetLeft -= accepted;
             }
         }
     }
 
-    private void updateGeneration(Level level, BlockPos pos) {
+    /**
+     * 由原点在结算周期里调用：算本块的发电 rate / status（采样全部走各自 TTL 缓存）。
+     * 不写池、不做聚合 —— 那些由 {@link #runArrayCycle} 统一做。
+     */
+    private void refreshRate(Level level) {
         SolarPanelType type = type();
-        SubArray sub = subArray();
-
+        BlockPos pos = worldPosition;
         Direction facing = getBlockState().getValue(SolarPanelBlock.FACING);
-
-        // Sable：结构内的面板必须用「投影到父世界的坐标」采样高度 / 群系 / 光照，
-        // 否则拿到的是子世界自己的固定群系与另一套高度上限 → 同高度发电量不一致。
-        BlockPos samplePos = pos;
-        boolean inStructure = false;
-        int heightLimit = level.getMaxBuildHeight();
-        if (PhotonicsConfig.SABLE_HEIGHT_ENABLED.get()) {
-            Vec3 world = sableWorldPosition(level);
-            if (world != null) {
-                samplePos = BlockPos.containing(world);
-                // 结构内的 level 是子世界，限高与存档无关（恒为子世界的维度类型），
-                // 改取当前存档主世界的限高，保证同高度同系数。
-                heightLimit = saveHeightLimit(level);
-                inStructure = true;
-            }
-        }
-
-        float occlusion = occlusionAt(level, samplePos, facing);
-        if (type() == SolarPanelType.GLASS_CURTAIN) {
-            // 幕墙用"阵列级天空占比"替代单块遮挡；只在原点算，每 SKY_RATIO_TICKS 一次
-            if (sub.master().equals(worldPosition)) {
-                long nowT = level.getGameTime();
-                if (skyRatioTick == Long.MIN_VALUE || nowT < skyRatioTick
-                        || nowT - skyRatioTick >= SKY_RATIO_TICKS) {
-                    syncOcclusion = skyRatio(level, sub.members());
-                    skyRatioTick = nowT;
-                }
-            }
-            occlusion = syncOcclusion;
-        }
 
         Status newStatus;
         int rate;
         // 精确值（未取整）：玻璃幕墙按它做小数累积，让 0.1 档位真的体现在发电上
         float exactRate = 0.0F;
 
-        if (sub.oversized()) {
-            // 整片连通区域超过硬上限：给可诊断的状态、停发，而不是静默切分出一堆"看着合法"的子阵列
-            newStatus = Status.OVERSIZED;
-            rate = 0;
-        } else if (occlusion <= 0.0F) {
-            // 被完整方块完全挡死
-            newStatus = Status.BLOCKED;
+        // 0.6.4 小改：先算太阳高度（纯 gameTime 的函数，不查世界）；夜里直接 NIGHT/0，
+        // Sable 投影 / 遮挡 / 天空光 / 天气 / 群系 / 海拔 / 双玻基底全部跳过。
+        // 副作用：夜里被挡死的板子显示 NIGHT 而不是 BLOCKED（用户选"小改"时确认的口径）。
+        float sun = sunFactor(level.getDayTime());
+        if (sun <= 0.0F) {
+            newStatus = Status.NIGHT;
             rate = 0;
         } else {
-            float sun = sunFactor(level.getDayTime());
-            if (sun <= 0.0F) {
-                newStatus = Status.NIGHT;
+            // Sable：结构内的面板必须用「投影到父世界的坐标」采样高度 / 群系 / 光照，
+            // 否则拿到的是子世界自己的固定群系与另一套高度上限 → 同高度发电量不一致。
+            BlockPos samplePos = pos;
+            boolean inStructure = false;
+            int heightLimit = level.getMaxBuildHeight();
+            if (PhotonicsConfig.SABLE_HEIGHT_ENABLED.get()) {
+                Vec3 world = sableWorldPosition(level);
+                if (world != null) {
+                    samplePos = BlockPos.containing(world);
+                    // 结构内的 level 是子世界，限高与存档无关（恒为子世界的维度类型），
+                    // 改取当前存档主世界的限高，保证同高度同系数。
+                    heightLimit = saveHeightLimit(level);
+                    inStructure = true;
+                }
+            }
+
+            float occlusion;
+            if (type == SolarPanelType.GLASS_CURTAIN) {
+                // 幕墙用"阵列级天空占比"（由原点算好、写进本字段）替代单块遮挡
+                occlusion = syncOcclusion;
+            } else {
+                occlusion = occlusionAt(level, samplePos, facing);
+            }
+
+            if (occlusion <= 0.0F) {
+                // 被完整方块完全挡死
+                newStatus = Status.BLOCKED;
                 rate = 0;
             } else {
                 float skyLight = skyLightAt(level, samplePos);
@@ -918,114 +1133,6 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
             lastMarkedStatus = newStatus;
             status = newStatus;
             setChanged();
-        }
-
-        // 原点与容量：一次取到，供「发电写入」和「tooltip 同步字段」共用，
-        // 避免原先只在 rate>0 分支里取、tooltip 又要客户端重推一遍。
-        BlockEntity masterBe = level.getBlockEntity(sub.master());
-        SolarPanelBlockEntity m = masterBe instanceof SolarPanelBlockEntity panel ? panel : this;
-
-        int gain = 0;
-        if (type() == SolarPanelType.GLASS_CURTAIN) {
-            // 幕墙：按精确小数累积。每块只贡献 2 FE/t，若先取整再相加，
-            // 天空占比 0.4~0.9 七档会被 Math.round 全部压成 1 FE/t（档位白设）。
-            if (exactRate > 0.0F) {
-                m.energyFraction += exactRate * UPDATE_INTERVAL;
-                gain = (int) m.energyFraction;
-                m.energyFraction -= gain;
-            }
-        } else if (rate > 0) {
-            gain = rate * UPDATE_INTERVAL;
-        }
-        if (gain > 0) {
-            int cap = m.type().bufferCapacity();
-            // long 中间量：cap 与 gain 都是 int，直接相加在极端配置下可能溢出
-            int next = (int) Math.min((long) cap, (long) m.energy + (long) gain);
-            if (next != m.energy) {
-                m.energy = next;
-                m.setChanged();   // 电量是真状态，必须落盘；满池后不再标脏
-            }
-            if (m.energy >= cap) {
-                m.energyFraction = 0.0F;   // 满池后不再攒小数
-            }
-        }
-
-        // ---- 眼镜面板要显示的事实：服务端算好，客户端只读
-        // 这些是本轮「服务端兼容」的核心：客户端不再为了显示而跑 BFS。
-        boolean isMaster = sub.master().equals(worldPosition);
-        syncArraySize = sub.size();
-        syncArrayW = sub.width();
-        syncArrayD = sub.depth();
-        syncPoolCap = m.type().bufferCapacity();
-        syncIsMaster = isMaster;
-        // syncPoolEnergy 不在这里写：各块 tickCounter 相位不同，各自读 m.energy 会得到
-        // 不同瞬间的值（实测三块阵列出现 3712 vs 3584）。它必须由原点统一写，见下。
-
-        // 总发电 / 池电量 / 聚合状态只由原点算一次并写回全体成员。
-        // 若每块各遍历一遍，128 块阵列会退化成 O(N²) —— 这正是要避免的。
-        if (isMaster) {
-            int total = 0;
-            float totalExact = 0.0F;
-            boolean anyBlocked = false;
-            boolean anyRunning = false;
-            for (BlockPos p : sub.members()) {
-                if (!level.isLoaded(p)) {
-                    continue;   // 与 scan 同一守卫：不查未加载区块
-                }
-                if (level.getBlockEntity(p) instanceof SolarPanelBlockEntity other) {
-                    total += other.currentRate;
-                    totalExact += other.currentRateExact;
-                    if (other.status == Status.BLOCKED) {
-                        anyBlocked = true;
-                    } else if (other.status == Status.RUNNING) {
-                        anyRunning = true;
-                    }
-                }
-            }
-            // 聚合状态：任一被挡 → BLOCKED；否则任一在发 → RUNNING；否则 NIGHT。
-            // 与旧版客户端算法逐条一致，只是搬到了服务端权威侧。
-            Status agg = anyBlocked ? Status.BLOCKED
-                    : (anyRunning ? Status.RUNNING : Status.NIGHT);
-
-            // 第二遍只写字段：若在累加的同时写，先遍历到的成员会拿到"部分和"并被同步出去。
-            // 池电量取原点自己的 energy —— 它就是池子本体。
-            int pool = m.energy;
-
-            // P1-3（0.6.1）：**节流**。原来无条件对每个成员置 aggregateDirty，
-            // 1024 块阵列每 4 tick 每个成员都发一次包 ≈ 256 包/秒。
-            // 现在只有聚合值真的越过阈值才写字段 + 置位；阈值按当前发电量自适配
-            // （约 5 个结算周期），大阵列最多 5% 池容量一跳。
-            boolean dirty = agg != lastBroadcastAgg
-                    || total != lastBroadcastTotal
-                    || Math.abs(totalExact - lastBroadcastExact) >= 0.1F
-                    || sub.size() != lastBroadcastSize
-                    || (type() == SolarPanelType.GLASS_CURTAIN
-                        && Math.abs(occlusion - lastBroadcastOcclusion) >= 0.05F)
-                    || Math.abs(pool - lastBroadcastPool) >= poolSyncStep(total, m);
-            if (dirty) {
-                lastBroadcastAgg = agg;
-                lastBroadcastTotal = total;
-                lastBroadcastExact = totalExact;
-                lastBroadcastSize = sub.size();
-                lastBroadcastOcclusion = occlusion;
-                lastBroadcastPool = pool;
-                for (BlockPos p : sub.members()) {
-                    if (!level.isLoaded(p)) {
-                        continue;
-                    }
-                    if (level.getBlockEntity(p) instanceof SolarPanelBlockEntity other) {
-                        other.syncTotalRate = total;
-                        other.syncTotalRateExact = totalExact;
-                        other.syncAggStatus = agg;
-                        other.syncPoolEnergy = pool;
-                        // 幕墙的阵列级天空占比也由原点统一写回（否则成员一直读默认 1.0）
-                        if (type() == SolarPanelType.GLASS_CURTAIN) {
-                            other.syncOcclusion = occlusion;
-                        }
-                        other.aggregateDirty = true;
-                    }
-                }
-            }
         }
     }
 
@@ -1188,11 +1295,16 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
      * 它每 4 tick 才可能变一次，且只在真的变化时多发一个包 —— 不增加稳态流量。
      */
     private void syncIfNeeded(Level level, BlockPos pos, BlockState state) {
+        long now = level.getGameTime();
+        if (lastBlockUpdateTick != Long.MIN_VALUE && now < lastBlockUpdateTick + SYNC_MIN_TICKS) {
+            return;   // 0.6.4：原点发包节流（≤ 2 次/秒），goggle 数字不需要每周期刷新
+        }
         int statusOrd = status.ordinal();
         boolean metaChanged = currentRate != lastSyncedRate
                 || statusOrd != lastSyncedStatus
                 || syncArraySize != lastSyncedArraySize
                 || aggregateDirty
+                || (originPos != null && !originPos.equals(lastSyncedOrigin))
                 // 幕墙：整数 rate 恒为 1~2，精确值和遮挡系数变了也要让眼镜面板看到
                 || Math.abs(syncTotalRateExact - lastSyncedTotalExact) >= 0.1F
                 || syncOcclusion != lastSyncedOcclusion;
@@ -1205,6 +1317,7 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
             lastSyncedArraySize = syncArraySize;
             lastSyncedTotalExact = syncTotalRateExact;
             lastSyncedOcclusion = syncOcclusion;
+            lastSyncedOrigin = originPos;
         } else {
             if (++syncIdle < IDLE_SYNC_TICKS) {
                 return;
@@ -1216,7 +1329,35 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
         }
 
         lastSyncedEnergy = energy;
+        lastBlockUpdateTick = now;
         level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+    }
+
+    /**
+     * 成员发包（0.6.4）：只有「阵列形状 / 原点」变了才发。
+     *
+     * <p>显示用的总发电 / 池量 / 状态由原点 BE 同步，客户端 goggle 在成员上读原点 BE；
+     * 成员自己只需要把 {@code originPos} 与形状字段带过去一次。这样大阵列白天的包量
+     * 从"每 4 tick N 个"降到"每个阵列每周期最多 1 个 + 形状变化时每个成员 1 个"。
+     */
+    private void syncMemberIfNeeded(Level level) {
+        if (level.isClientSide() || isRemoved()) {
+            return;
+        }
+        boolean changed = lastSyncedOrigin == null || originPos == null
+                || !lastSyncedOrigin.equals(originPos)
+                || syncArraySize != lastSyncedArraySize
+                || syncArrayW != lastSyncedArrayW
+                || syncArrayD != lastSyncedArrayD;
+        aggregateDirty = false;
+        if (!changed) {
+            return;
+        }
+        lastSyncedOrigin = originPos;
+        lastSyncedArraySize = syncArraySize;
+        lastSyncedArrayW = syncArrayW;
+        lastSyncedArrayD = syncArrayD;
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
 
     /** 能量是否值得再发一次包：只有能量池持有者（原点）才有意义 */
@@ -1263,7 +1404,8 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
      * 攒满 1 FE 再进 {@link #energy}。**不落盘**：掉电最多丢 1 FE，不值得为它改存档格式。
      */
     private float energyFraction;
-    private static final int SKY_RATIO_TICKS = 20;
+    /** 幕墙阵列级天空占比的采样周期（tick，0.6.4 用户同意由 20 放宽到 200） */
+    private static final int SKY_RATIO_TICKS = 200;
 
     private long skyRatioTick = Long.MIN_VALUE;
 
@@ -1542,13 +1684,20 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
      */
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        SolarPanelType type = type();
-        int members = syncArraySize;
-        int totalRate = syncTotalRate;
-        Status aggStatus = syncAggStatus;
+        // 0.6.4：成员只同步 originPos / 形状；显示数据在原点 BE 上，客户端按坐标取原点
+        SolarPanelBlockEntity view = this;
+        if (level != null && !syncIsMaster && originPos != null && !originPos.equals(worldPosition)
+                && level.getBlockEntity(originPos) instanceof SolarPanelBlockEntity origin
+                && origin.syncIsMaster) {
+            view = origin;
+        }
+        SolarPanelType type = view.type();
+        int members = view.syncArraySize;
+        int totalRate = view.syncTotalRate;
+        Status aggStatus = view.syncAggStatus;
         // 容量以服务端为准：COMMON 配置两端各读本地文件，客户端自己算会漂移。
         // 旧档/首次同步前 PoolCap 为 0，退回本地值（此时通常也正确，因为默认配置一致）。
-        int cap = syncPoolCap > 0 ? syncPoolCap : type.bufferCapacity();
+        int cap = view.syncPoolCap > 0 ? view.syncPoolCap : type.bufferCapacity();
 
         int maxOutput = Math.round(type.maxOutput * members);
 
@@ -1558,12 +1707,12 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
 
         // 幕墙按精确值显示（一位小数）：整数 rate 只有 0/1/2，和实际电量对不上
         String rateText = type == SolarPanelType.GLASS_CURTAIN
-                ? String.format(java.util.Locale.ROOT, "%.1f", syncTotalRateExact)
+                ? String.format(java.util.Locale.ROOT, "%.1f", view.syncTotalRateExact)
                 : String.valueOf(totalRate);
         tooltip.add(Component.translatable("tooltip.create_photonics.output")
                 .withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(rateText + " FE/t")
-                        .withStyle(syncTotalRateExact > 0.0F || totalRate > 0 ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY))
+                        .withStyle(view.syncTotalRateExact > 0.0F || totalRate > 0 ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY))
                 .append(Component.literal("（满编 " + maxOutput + " FE/t）")
                         .withStyle(ChatFormatting.DARK_GRAY)));
 
@@ -1571,7 +1720,7 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
         if (type == SolarPanelType.GLASS_CURTAIN) {
             tooltip.add(Component.translatable("tooltip.create_photonics.sky_ratio")
                     .withStyle(ChatFormatting.GRAY)
-                    .append(Component.literal(String.format(java.util.Locale.ROOT, "%.1f", syncOcclusion))
+                    .append(Component.literal(String.format(java.util.Locale.ROOT, "%.1f", view.syncOcclusion))
                             .withStyle(ChatFormatting.YELLOW)));
         }
 
@@ -1582,15 +1731,15 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
         tooltip.add(Component.translatable("tooltip.create_photonics.array")
                 .withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(members + " / " + type.maxCells + " 块（"
-                                + syncArrayW + "×" + syncArrayD + "）")
+                                + view.syncArrayW + "×" + view.syncArrayD + "）")
                         .withStyle(ChatFormatting.WHITE)));
 
         tooltip.add(Component.translatable("tooltip.create_photonics.buffer")
                 .withStyle(ChatFormatting.GRAY)
-                .append(Component.literal(syncPoolEnergy + " / " + cap + " FE")
+                .append(Component.literal(view.syncPoolEnergy + " / " + cap + " FE")
                         .withStyle(ChatFormatting.DARK_AQUA)));
 
-        boolean isMaster = syncIsMaster;
+        boolean isMaster = syncIsMaster;   // 本块是不是原点（"我"的身份，不是 view 的）
         tooltip.add(Component.translatable("tooltip.create_photonics.is_master")
                 .withStyle(ChatFormatting.GRAY)
                 .append(Component.translatable(isMaster
@@ -1748,6 +1897,24 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
         // 遮挡系数（天空占比）：不写进这里的话客户端永远读到字段默认值 1.0 → 眼镜面板上的数字不动
         tag.putFloat("SkyRatio", syncOcclusion);
         tag.putInt("AggStatus", syncAggStatus.ordinal());
+        // 0.6.4：阵列原点。成员客户端靠它在 goggle 时读原点 BE 的同步字段。
+        if (originPos != null) {
+            tag.putLong("Origin", originPos.asLong());
+        }
+    }
+
+    /**
+     * 0.6.4：面板不再有 ticker。区块加载 / 放置后先走一次"登记 + 刷新"（会重算阵列并给原点排期），
+     * 这样到期队列能接管；同时把并阵缓存失效，避免读到加载前/半加载时的旧阵列。
+     */
+    @Override
+    public void setLevel(Level level) {
+        super.setLevel(level);
+        if (level != null && !level.isClientSide()) {
+            originPos = null;
+            invalidateArray();
+            SolarPanelBlock.markDirty(level, worldPosition);
+        }
     }
 
     @Override
@@ -1778,11 +1945,16 @@ public class SolarPanelBlockEntity extends BlockEntity implements IHaveGoggleInf
         syncOcclusion = tag.contains("SkyRatio") ? tag.getFloat("SkyRatio") : 1.0F;
         int agg = tag.getInt("AggStatus");
         syncAggStatus = agg >= 0 && agg < Status.values().length ? Status.values()[agg] : Status.NIGHT;
+        originPos = tag.contains("Origin") ? BlockPos.of(tag.getLong("Origin")) : null;
         // 载入后强制重算一次并发包，别让「读完档显示上一帧的旧值」复活
         lastSyncedRate = Integer.MIN_VALUE;
         lastSyncedStatus = -1;
         lastSyncedEnergy = -1;
         lastSyncedArraySize = -1;
+        lastSyncedOrigin = null;
+        lastSyncedArrayW = -1;
+        lastSyncedArrayD = -1;
+        lastBlockUpdateTick = Long.MIN_VALUE;
         lastMarkedRate = Integer.MIN_VALUE;
         lastMarkedStatus = null;
     }

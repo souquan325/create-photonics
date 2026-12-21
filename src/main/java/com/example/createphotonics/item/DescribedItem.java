@@ -8,6 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 import java.util.List;
 
@@ -58,6 +59,14 @@ public final class DescribedItem {
         }
     }
 
+    /**
+     * 只在客户端读 Shift 状态，避免服务端（如果服务端调用到这个方法）加载 Screen 类。
+     * 与 GlassCurtainItem / SolarPanelItem 的写法一致。
+     */
+    private static boolean isShiftDown() {
+        return FMLEnvironment.dist.isClient() && net.minecraft.client.gui.screens.Screen.hasShiftDown();
+    }
+
     /** 纯物品版 */
     public static class Item0 extends Item {
         private final String prefix;
@@ -72,7 +81,7 @@ public final class DescribedItem {
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
             super.appendHoverText(stack, context, tooltip, flag);
-            append(prefix, counts, tooltip, net.minecraft.client.gui.screens.Screen.hasShiftDown());
+            append(prefix, counts, tooltip, isShiftDown());
         }
     }
 
@@ -90,7 +99,7 @@ public final class DescribedItem {
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
             super.appendHoverText(stack, context, tooltip, flag);
-            append(prefix, counts, tooltip, net.minecraft.client.gui.screens.Screen.hasShiftDown());
+            append(prefix, counts, tooltip, isShiftDown());
         }
     }
 }

@@ -11,6 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 /**
  * 电机类物品的说明面板：按住 Shift 展开使用教学。
@@ -30,8 +31,8 @@ import net.minecraft.world.level.block.Block;
  * {@code CreateLang.translate} —— 它会无条件拼命名空间前缀，把 {@code create_photonics.*}
  * 变成 {@code create.create_photonics.*}，客户端不报错、直接显示原始键名。
  *
- * <p>本方法只在客户端被调用（工具提示是客户端渲染的），所以引用
- * {@link Screen#hasShiftDown()} 是安全的。
+ * <p>本方法只在客户端被调用（工具提示是客户端渲染的）；即使如此，读 Shift 状态前
+ * 仍用 {@code FMLEnvironment.dist.isClient()} 守卫，避免服务端意外走到这里时加载 {@link Screen}。
  */
 public class MotorBlockItem extends BlockItem {
 
@@ -52,7 +53,7 @@ public class MotorBlockItem extends BlockItem {
                                 List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
 
-        if (!Screen.hasShiftDown()) {
+        if (!(FMLEnvironment.dist.isClient() && Screen.hasShiftDown())) {
             tooltip.add(TooltipHelper.holdShift(FontHelper.Palette.GRAY_AND_WHITE, false));
             return;
         }
@@ -67,7 +68,14 @@ public class MotorBlockItem extends BlockItem {
             addBullet(tooltip, langPrefix + "notes." + i);
         }
 
-        addBullet(tooltip, langPrefix + "no_recipe", ChatFormatting.DARK_GRAY);
+        if (showNoRecipeHint()) {
+            addBullet(tooltip, langPrefix + "no_recipe", ChatFormatting.DARK_GRAY);
+        }
+    }
+
+    /** 是否在说明末行显示"暂未添加配方"；已有配方的形态覆写为 false（0.6.5 起模块化电机有配方了）。 */
+    protected boolean showNoRecipeHint() {
+        return true;
     }
 
     /** 小节标题：灰色，和 Create 自己的 tooltip 小节一致 */

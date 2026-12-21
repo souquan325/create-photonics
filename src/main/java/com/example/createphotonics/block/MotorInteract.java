@@ -5,6 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -86,16 +88,27 @@ public final class MotorInteract {
         if (player.isSpectator()) {
             return;
         }
-        // 潜行 = 原版"绕过方块交互"：整条交给原版，这样贴着实机放方块仍然可行
-        if (player.isShiftKeyDown()) {
-            return;
-        }
         // 手里是扳手：让 Create 处理（旋转 / 拾取）。这里绝不能吞掉事件
         if (isWrench(player.getMainHandItem())) {
             return;
         }
 
         Level level = event.getLevel();
+        BlockPos clickedPos = event.getPos();
+
+        // 模块化电机：安装/拆模块/开面板（详见 handleModularMotor）
+        if (level.getBlockState(clickedPos).is(ModBlocks.MODULAR_MOTOR.get())) {
+            if (handleModularMotor(event, player, level, clickedPos, player.getMainHandItem())) {
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.SUCCESS);
+            }
+            return;
+        }
+
+        // 旧电机：潜行 = 原版"绕过方块交互"，整条交给原版
+        if (player.isShiftKeyDown()) {
+            return;
+        }
         BlockPos master = masterOf(level, event.getPos());
         if (master == null) {
             return;
@@ -109,6 +122,72 @@ public final class MotorInteract {
 
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    /**
+     * 模块化电机的右键（0.6.3）：
+     * <ul>
+     *   <li>手持升级模块（不潜行）→ 装一个槽（服务端执行；装不下也吞掉，避免误放）；</li>
+     *   <li>潜行 + 空手 → 拆掉最后装上的那个模块（掉出物品）；</li>
+     *   <li>潜行 + 别的物品 → 不拦（交给原版，贴着电机放方块照旧）；</li>
+     *   <li>其余（空手/普通物品）→ 打开 3 行面板。</li>
+     * </ul>
+     * 返回 true 表示这次右键已被本模组处理（事件要取消）。
+     */
+    private static boolean handleModularMotor(PlayerInteractEvent.RightClickBlock event, Player player,
+                                              Level level, BlockPos pos, ItemStack mainHand) {
+        if (mainHand.getItem() instanceof MotorUpgradeItem upgradeItem) {
+            if (player.isShiftKeyDown()) {
+                return false;
+            }
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof ModularMotorBlockEntity be) {
+                if (be.tryInstall(upgradeItem.upgrade())) {
+                    level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.7F, 1.2F);
+                    if (!player.isCreative()) {
+                        mainHand.shrink(1);
+                    }
+                }
+            }
+            return true;
+        }
+
+        if (player.isShiftKeyDown()) {
+            if (!mainHand.isEmpty()) {
+                return false;           // 潜行 + 其它物品：交给原版（贴着电机放方块）
+            }
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof ModularMotorBlockEntity be) {
+                ModularMotorUpgrade removed = be.removeLastUpgrade();
+                if (removed != null) {
+                    Item item = removed == ModularMotorUpgrade.POWER
+                            ? ModBlocks.MOTOR_POWER_UPGRADE_ITEM.get()
+                            : ModBlocks.MOTOR_CAPACITY_UPGRADE_ITEM.get();
+                    net.minecraft.world.level.block.Block.popResource(level, pos, new ItemStack(item));
+                    level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6F, 0.7F);
+                }
+            }
+            return true;
+        }
+
+        // 面板只在**空手**时打开；手里拿着方块/工具/食物 → 交给原版（手持方块右键就是放方块）。
+        // （用户 2026-12-16："当时手持方块，右键放置会直接打开面板，但我想要的是放置方块"；
+        //   交互定稿里写的也是"空手右键 = 开面板"。）
+        if (!shouldOpenPanel(player, mainHand)) {
+            return false;
+        }
+
+        if (level.isClientSide) {
+            com.example.createphotonics.client.ModularMotorSpeedScreen.arm(pos, event.getHitVec());
+        }
+        return true;
+    }
+
+    /**
+     * 模块化电机开面板的条件：**空手、未潜行、非旁观**。
+     * 手持任何物品（方块 / 工具 / 食物…）都交给原版（方块就是放置）；
+     * 升级模块 / 潜行拆模块 / 扳手在调用方的前面几条分支里先处理掉。
+     */
+    public static boolean shouldOpenPanel(Player player, ItemStack mainHand) {
+        return !player.isSpectator() && !player.isShiftKeyDown() && mainHand.isEmpty();
     }
 
     /**

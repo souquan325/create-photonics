@@ -1,0 +1,19 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "create:brass_block"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "create_photonics:brass_frame",
+      "count": 1
+    },
+    {
+      "id": "create:brass_nugget",
+      "count": 45
+    }
+  ]
+}

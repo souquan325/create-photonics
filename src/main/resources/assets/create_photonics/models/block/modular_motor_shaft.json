@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "create_photonics:block/modular_motor_body",
+    "body": "create_photonics:block/modular_motor_body"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        6,
+        -1
+      ],
+      "to": [
+        10,
+        10,
+        17
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            6.5,
+            4.0,
+            7.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            6.5,
+            4.0,
+            7.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            3.0,
+            13.0,
+            4.0
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            3.0,
+            13.0,
+            4.0
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            8.5,
+            8.5,
+            13.0
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            8.5,
+            8.5,
+            13.0
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

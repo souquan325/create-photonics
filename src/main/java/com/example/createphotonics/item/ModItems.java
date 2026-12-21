@@ -91,6 +91,10 @@ public final class ModItems {
     public static final DeferredItem<Item> BLADE_FRAME_INCOMPLETE = PhotonicsMod.ITEMS.register(
             "blade_battery_frame_incomplete", () -> new Item(new Item.Properties()));
 
+    /** 模块化电机的序列组装过渡物品（0.6.5；外观与黄铜框架一致，直接用 block/brass_frame 模型） */
+    public static final DeferredItem<Item> MODULAR_MOTOR_INCOMPLETE = PhotonicsMod.ITEMS.register(
+            "modular_motor_incomplete", () -> new Item(new Item.Properties()));
+
     private ModItems() {}
 
     /**

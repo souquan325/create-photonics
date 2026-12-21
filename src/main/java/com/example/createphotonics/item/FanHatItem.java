@@ -137,9 +137,14 @@ public class FanHatItem extends ArmorItem {
 
     /** 摘下来：立刻撤效果 + 冷气清零（不靠"等它自己过期"，玩家摘了就该马上不凉快） */
     public static void onUnequipped(ItemStack stack, Player player) {
+        FanHatState st = FanHatState.of(stack);
+        // 早退（0.6.4）：物品栏里没戴的帽子每 tick 都会被 inventoryTick 走到这里；
+        // 既没有效果、也没有冷气进度时已经收尾过了，直接返回，不再做两次 removeEffect
+        if (st.coldTicks() == 0 && !player.hasEffect(ModEffects.COOL) && !player.hasEffect(ModEffects.CHILL)) {
+            return;
+        }
         player.removeEffect(ModEffects.COOL);
         player.removeEffect(ModEffects.CHILL);
-        FanHatState st = FanHatState.of(stack);
         if (st.coldTicks() != 0) {
             FanHatState.set(stack, st.withColdTicks(0));
         }
